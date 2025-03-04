@@ -195,21 +195,37 @@ nav:
 
     - 自然语言处理:
         - 语言模型的发展:
-          - '统计语言模型': ./nlp/统计语言模型.md
-          - 'NNLM模型': ./nlp/NNLM模型.md
+          # - '统计语言模型': ./nlp/统计语言模型.md
+          # - 'NNLM模型': ./nlp/NNLM模型.md
           - 'Word2Vec模型': ./nlp/Word2Vec模型.md
           - 'ELMo模型': ./nlp/ELMo模型.md
-          - 'BERT': ./nlp/BERT模型.md
+          # - 'Transformer': ./nlp/Transformer模型.md
+        - Transformer 架构:
           - 'Transformer': ./nlp/Transformer模型.md
-        
+          - Encoder-only:
+            - 'Introduction': ./nlp/Pre-training_encoder/Introduction.md
+            - '双向自注意力机制': ./nlp/Pre-training_encoder/双向自注意力机制.md
+            - 'BERT': ./nlp/Pre-training_encoder/BERT.md
+            - 'RoBERTa': ./nlp/Pre-training_encoder/RoBERTa.md
+            - '解码时的策略': ./nlp/Pre-training_encoder/解码时的策略.md
+          - Decoder-only:
+            - 'Introduction': ./nlp/Pre-training_decoder/Introduction.md
+            - 'Method': ./nlp/Pre-training_decoder/Learning_methods.md
+            - 'LLaMA': ./nlp/Pre-training_decoder/LLaMA.md
+          - Encoder-Decoder:
+            - 'Introduction': ./nlp/Pre-training_encoder-decoder/Introduction.md
+            - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md       
+            - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
         - 自然语言处理的应用:
           - RAG: 
             - 'RAG介绍': './nlp/RAG/RAG介绍.md'
             - 'RAG中的重排序': './nlp/RAG/RAG中的重排序.md'
           - '搜索介绍': './nlp/搜索系统.md'
           - 大模型:
-            - '有监督微调': './nlp/有监督微调.md'
+            - '有监督微调 (SFT)': './nlp/SFT.md'
+            - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
             - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
+            - '大模型中幻觉（Hallucination）的解释': './nlp/大模型中幻觉的解释.md'
 
         # - Pre-training models:
         #   - Encoder model:

@@ -1,5 +1,10 @@
 # Home
 
+## 本地网页查看效果
+
+```
+mkdocs serve
+```
 ## 提交方法：
 
 ### git clone 到本地

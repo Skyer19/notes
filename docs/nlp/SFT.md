@@ -1,4 +1,4 @@
-**SFT（Supervised Fine-Tuning，有监督微调）**在当前的自然语言处理任务中使用非常广泛，尤其是在预训练大模型（如 GPT、BERT、T5 等）的基础上，对具体任务进行二次训练。以下是常见的 SFT 方法与思路：
+**SFT（Supervised Fine-Tuning，有监督微调）** 在当前的自然语言处理任务中使用非常广泛，尤其是在预训练大模型（如 GPT、BERT、T5 等）的基础上，对具体任务进行二次训练。以下是常见的 SFT 方法与思路：
 
 ---
 
@@ -14,7 +14,7 @@
 
 ---
 
-## 2. 参数高效微调（Parameter-Efficient Fine-Tuning）
+## 2. 参数高效微调（Parameter-Efficient Fine-Tuning）- PEFT
 
 随着模型规模不断增大，全参数微调的成本越来越高，一些「参数高效微调」方法应运而生，常见手段包括：
 
@@ -23,6 +23,7 @@
 | **Adapter** | 中等 | 额外计算 `Adapter` 层 | 任务泛化，需较强适应能力 |
 | **LoRA** | 极小 | 额外计算 `W + \Delta W` | 适用于大模型，多任务切换快 |
 | **Prefix Tuning** | 最小 | 额外计算前缀注意力 | 适用于少量任务，不改模型参数 |
+| **BitFit** | 极少（仅偏置项） | 低 | 训练高效，存储占用低 |
 
 选择指南
 
@@ -34,6 +35,8 @@
 
 #### 基本原理
 **Adapter** 通过在预训练模型的各层之间插入一个小型的神经网络模块（Adapter 模块），使其适应特定任务，而不改变原始模型的参数。
+
+![这是图片](./img/SFT/Adapter.jpeg){ width="700" }
 
 #### 详细结构
 - 适用于 Transformer 架构，每一层添加 Adapter 模块。
@@ -63,8 +66,11 @@
 - 任务适配受限，某些极端任务可能不够灵活。
 
 ### 2.2 LoRA（Low-Rank Adaptation）
+
 #### 基本原理
 **LoRA** 通过对 Transformer 关键权重矩阵（如 $W_q$、$W_v$）的增量进行 **低秩矩阵分解**，减少需要训练的参数量。
+
+![这是图片](./img/SFT/LoRA.jpeg){ width="700" }
 
 #### 详细结构
 
@@ -100,10 +106,15 @@ $$W' = W + \Delta W$$
     - 较大的 r（如 16、32）能提供更强的表示能力，但计算开销会增加。
 
 ### 2.3 Prefix Tuning / P-Tuning
+
 #### 基本原理
-**Prefix Tuning** 通过在 Transformer 的注意力输入处添加 **可训练的前缀向量**，从而影响注意力机制，使模型适应任务。
+**Prefix Tuning**：
+- 通过在 Transformer 的注意力输入处添加 **可训练的前缀向量**，从而影响注意力机制，使模型适应任务。
+- 适用于 Few-shot 任务
 
 **P-Tuning** 是 Prefix Tuning 的泛化版本，可以在输入 token 之前插入“软提示（soft prompt）”向量。
+
+![这是图片](./img/SFT/Prefix-tuning.jpeg){ width="700" }
 
 #### 详细结构
 - 在输入 `X` 前拼接一个 **可训练前缀** $P = (p_1, p_2, ..., p_m)$。
@@ -123,6 +134,38 @@ $$\text{Input} = [P, X]$$
 
 - 适用于简单任务，复杂任务可能需要更长的 `P` 或额外优化。
 - 任务适应性不如 LoRA 和 Adapter。
+
+---
+
+### 2.4 BitFit
+
+核心思想：仅更新神经网络中的偏置（bias）参数，而保持所有权重参数（weights）冻结，具体来说：
+
+- 线性层的偏置项（Bias Terms in Linear Layers）
+- LayerNorm 层的偏置项（Bias Terms in LayerNorm）
+
+![这是图片](./img/SFT/BitFit.jpeg){ width="700" }
+
+---
+
+### 2.5 Prompt Tuning
+
+Prompt Tuning 在输入层前添加一组可训练的 Prompt Embeddings，它们作为任务提示，与输入文本一起传递给 Transformer 层
+
+冻结模型参数，仅训练 Prompt Embeddings
+
+适用于 Zero-shot / Few-shot 任务
+
+```
+# 原始文本
+['I', 'really', 'enjoyed', 'the', 'movie', '!']
+```
+
+```
+# Prompt Tuning 改变输入
+[Prompt1] [Prompt2] [Prompt3] ... [PromptN] [I] [really] [enjoyed] [the] [movie] [!]
+
+```
 
 ---
 

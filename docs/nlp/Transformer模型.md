@@ -13,10 +13,48 @@
 - 纯 Decoder 模型（例如 GPT），又称自回归 (auto-regressive) Transformer 模型；
 - Encoder-Decoder 模型（例如 BART、T5），又称 Seq2Seq (sequence-to-sequence) Transformer 模型
 
+
+| 架构类型         | 主要任务                           | 代表模型                  | 训练方式            | 主要优点                                       | 主要缺点                               |
+|----------------|--------------------------------|------------------------|----------------|--------------------------------|--------------------------------|
+| **Encoder-only**  | 文本分类、情感分析、信息检索等        | BERT, RoBERTa, ELECTRA | MLM (掩码语言模型) | 强大的文本理解能力，可处理复杂 NLP 任务 | 无法生成文本，计算成本较高       |
+| **Decoder-only**  | 文本生成、对话、代码生成等           | GPT-3, LLaMA, ChatGPT  | ARLM (自回归语言模型) | 强大的文本生成能力，适用于开放任务 | 依赖短期上下文，生成效率低      |
+| **Encoder-Decoder** | 机器翻译、摘要生成、问答等          | T5, BART, mT5         | MLM + 自回归        | 能够理解和生成文本，适用于转换任务  | 训练成本高，推理速度慢         |
+
+---
+
+| 任务类型              | 推荐架构       | 代表模型              |
+|--------------------|-------------|-------------------|
+| **文本分类**         | Encoder-only  | BERT, RoBERTa     |
+| **文本生成**         | Decoder-only  | GPT-3, ChatGPT    |
+| **机器翻译**         | Encoder-Decoder | T5, BART          |
+| **问答（提取式）**     | Encoder-only  | BERT, ALBERT      |
+| **问答（生成式）**     | Encoder-Decoder | T5, BART          |
+| **对话系统**         | Decoder-only  | GPT-3, ChatGPT    |
+| **摘要生成**         | Encoder-Decoder | T5, BART          |
+| **代码生成**         | Decoder-only  | CodeGPT, StarCoder |
+
+---
+
+- **Encoder-only** 适合需要深入理解文本的任务，如文本分类、情感分析、信息检索。
+- **Decoder-only** 适合需要生成文本的任务，如对话、续写、代码生成。
+- **Encoder-Decoder** 适用于输入到输出转换的任务，如机器翻译、摘要、问答。
+
+---
+
 ## 什么是 Transformer
 Transformer 模型本质上都是预训练语言模型，大都采用自监督学习 (Self-supervised learning) 的方式在大量生语料上进行训练，也就是说，训练这些 Transformer 模型完全不需要人工标注数据
 
+## 单向 Transformer vs. 双向 Transformer
 
+| **特性** | **单向 Transformer** | **双向 Transformer** |
+|------|-----------------|-----------------|
+| **信息流方向** | 只能看到左侧（或右侧） | 同时看到左右两侧 |
+| **主要任务** | 文本生成（对话、写作、翻译） | 文本理解（分类、问答、NER） |
+| **计算方式** | 依赖自回归（Auto-regressive） | 依赖自注意力（Self-Attention） |
+| **代表模型** | GPT、T5（解码器） | BERT、T5（编码器） |
+| **训练方式** | 预测下一个单词（因果语言模型） | Masked Language Model（MLM，随机遮盖部分单词进行预测） |
+
+---
 
 
 ## Transformer的结构
@@ -29,6 +67,39 @@ Transformers(编码器只运行一次处理整个输入序列,解码器必须为
 
 - $V$ (Vocabulary Size)：词汇量大小，即模型能够识别的不同单词或标记（tokens）的数量
 - $D$ (Dimensionality)：嵌入维度，表示每个单词或标记被转换成的向量的大小，这个向量能够捕捉并表达单词的语义特征
+
+### Encoder
+Embedding + PE layer, followed by a for loop over the encoder layers. 编码器的输出是一个包含了整个输入序列的深层次表示的序列.
+
+![这是图片](./img/transformer/transformer_encoder_pipeline.jpg){ width="700" }
+
+**工作流程:**
+
+![这是图片](./img/transformer/transformer_encoder_exp.jpg){ width="700" }
+
+### Decoder
+使用自回归生成的方法来预测序列(每个时间步都会通过所有解码层,然后预测出一个token. mask确保模型在每一时间步只能访问到该时间步和它之前的token). 
+
+![这是图片](./img/transformer/transformer_decoder_pipeline.jpg){ width="700" }
+
+- $Training$: ⼀次性地将整个⽬标序列输⼊到解码器中，并使⽤mask来阻⽌解码器查看未来的token。
+
+![这是图片](./img/transformer/transformer_decoder_training.jpg){ width="700" }
+
+- $Testing$: 每个时间步都会基于之前所有时间步生成的输出来预测下一个输出。每个时间步都会依次通过所有的Decoder layer。
+
+![这是图片](./img/transformer/transformer_decoder_testing.jpg){ width="700" }
+
+**Differences between Encoder and Decoder:**
+
+ - Use the Masked multi-head self-attention
+ - Use the Cross attention (use the key and value tansor from the encoder)
+
+**工作流程:**
+
+![这是图片](./img/transformer/transformer_decoder_exp.jpg){ width="700" }
+
+## 主要结构
 ### Self-Attention
 Mechanism that allows each input in a sequence to look at the whole sequence to compute a representation of the sequence.
 
@@ -63,6 +134,22 @@ $$z_j=∑_{s=1}^S(σ_s×v_s)=∑_{s=1}^S(σ(\frac{q_j k_s}{\sqrt{d_n}} v_s))$$
 - performs self-attention head amount of times in parallel.
 - use different $W^Q$, $W^K$, $W^V$ for each self-attention heads, each head $d_h=\frac{D}{\#heads}$（D：输入词嵌入的维度）. 
 
+多头注意力的计算方式如下：
+
+\[
+\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) W^O
+\]
+
+其中，每个头的计算方式如下：
+
+\[
+\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V)
+\]
+
+- \( W_i^Q, W_i^K, W_i^V \) 是不同头的线性变换权重矩阵。
+- \( W^O \) 是输出的线性变换矩阵。
+- \( h \) 是注意力头的数量。
+
 ### Normalization
 
 $$x̂=\frac{x-μ}{σ}$$
@@ -79,7 +166,7 @@ $$x̂=\frac{x-μ}{σ}$$
 ![这是图片](./img/transformer/transformer_residual_connections.jpg){ width="700" }
 
 
-### Position-wise Feedforward Network: 
+### Position-wise Feedforward Network
 Position-wise means it is applying the same transformation to every element in the sequence. 
 *i.e. same weights applied to all tokens in the sequence.*
 
@@ -103,12 +190,12 @@ $$PE_(pos,2i+1)=cos⁡(pos/10000^{2i/d})$$
 - $i$: index of the dimension. 
 - input = $Token\_embedding(x)$ + $position\_embedding(s)$. 
 
-### Masked Multi-head Self-attention
+## Masked Multi-head Self-attention
 Masked MHA is a strategy to tell the model, during training, not to look at future tokens.
 use mask matrix，每一行代表一个时间步. 
 ![这是图片](./img/transformer/transformer_decoder_masked_MHA.jpg){ width="700" }
 
-### Teacher forcing
+## Teacher forcing
 Teacher forcing指模型在预测下一个单词时会被强制使用真实的前一个单词。这可以帮助加速训练并提高模型的稳定性。
 
 - 当Teacher forcing的radio为100时，即强制在训练时始终使用真实的前一个单词
@@ -117,39 +204,9 @@ Teacher forcing指模型在预测下一个单词时会被强制使用真实的�
 
 
 
-### Cross Attention 
+## Cross Attention 
 
 - Every time decoding a token, we need to know which encoded words we should look at to decode the token.交叉注意力机制关注编码器的输出,以便融入输入序列的信息. 
 - Cross attention matrix：[T target sequence length, S source sequence length], 表示在生成目标语言的每个单词时，每个源语言单词对其的贡献大小. 
 - Query comes from the current decoder layer, and  use the key, value tensors from the last encoder layer. 
 
-## Encoder
-Embedding + PE layer, followed by a for loop over the encoder layers. 编码器的输出是一个包含了整个输入序列的深层次表示的序列.
-
-![这是图片](./img/transformer/transformer_encoder_pipeline.jpg){ width="700" }
-
-**工作流程:**
-
-![这是图片](./img/transformer/transformer_encoder_exp.jpg){ width="700" }
-
-## Decoder
-使用自回归生成的方法来预测序列(每个时间步都会通过所有解码层,然后预测出一个token. mask确保模型在每一时间步只能访问到该时间步和它之前的token). 
-
-![这是图片](./img/transformer/transformer_decoder_pipeline.jpg){ width="700" }
-
-- $Training$: ⼀次性地将整个⽬标序列输⼊到解码器中，并使⽤mask来阻⽌解码器查看未来的token。
-
-![这是图片](./img/transformer/transformer_decoder_training.jpg){ width="700" }
-
-- $Testing$: 每个时间步都会基于之前所有时间步生成的输出来预测下一个输出。每个时间步都会依次通过所有的Decoder layer。
-
-![这是图片](./img/transformer/transformer_decoder_testing.jpg){ width="700" }
-
-**Differences between Encoder and Decoder:**
-
- - Use the Masked multi-head self-attention
- - Use the Cross attention (use the key and value tansor from the encoder)
-
-**工作流程:**
-
-![这是图片](./img/transformer/transformer_decoder_exp.jpg){ width="700" }

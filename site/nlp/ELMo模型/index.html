@@ -14,7 +14,7 @@
         <link rel="prev" href="../Word2Vec%E6%A8%A1%E5%9E%8B/">
       
       
-        <link rel="next" href="../BERT%E6%A8%A1%E5%9E%8B/">
+        <link rel="next" href="../Transformer%E6%A8%A1%E5%9E%8B/">
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -74,6 +74,11 @@
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Skip to content
+        </a>
       
     </div>
     <div data-md-component="announce">
@@ -355,7 +360,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../%E7%BB%9F%E8%AE%A1%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" class="md-tabs__link">
+        <a href="../Word2Vec%E6%A8%A1%E5%9E%8B/" class="md-tabs__link">
           
   
   自然语言处理
@@ -2740,50 +2745,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../%E7%BB%9F%E8%AE%A1%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    统计语言模型
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../NNLM%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    NNLM模型
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../Word2Vec%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
   
@@ -2813,6 +2774,18 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    ELMo模型
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2824,50 +2797,92 @@
 
       </a>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../BERT%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
-  
-  <span class="md-ellipsis">
-    BERT
-    
-  </span>
-  
 
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
   
-    <li class="md-nav__item">
-      <a href="../Transformer%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      定义
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      ELMo 与传统词向量的区别
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elmo_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      ELMo 的模型架构
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ELMo 的模型架构">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      (1) 词嵌入层
+    </span>
+  </a>
   
-  <span class="md-ellipsis">
-    Transformer
-    
-  </span>
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lstm" class="md-nav__link">
+    <span class="md-ellipsis">
+      (2) 双向 LSTM 层
+    </span>
+  </a>
   
-
-      </a>
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      (3) 加权组合层
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elmo-nlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      ELMo 在 NLP 任务中的应用
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -2910,7 +2925,7 @@
             
   
   <span class="md-ellipsis">
-    自然语言处理的应用
+    Transformer 架构
     
   </span>
   
@@ -2920,6 +2935,469 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            Transformer 架构
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Transformer%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Transformer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_2" id="__nav_8_2_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Encoder-only
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Encoder-only
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder/Introduction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder/%E5%8F%8C%E5%90%91%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    双向自注意力机制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder/BERT/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BERT
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder/RoBERTa.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    RoBERTa
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder/%E8%A7%A3%E7%A0%81%E6%97%B6%E7%9A%84%E7%AD%96%E7%95%A5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    解码时的策略
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_3" id="__nav_8_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Decoder-only
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Decoder-only
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_decoder/Introduction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_decoder/Learning_methods/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Method
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_decoder/LLaMA/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LLaMA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_4" id="__nav_8_2_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Encoder-Decoder
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            Encoder-Decoder
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder-decoder/Introduction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder-decoder/BART/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BART
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pre-training_encoder-decoder/T5.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    T5
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    自然语言处理的应用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
             <span class="md-nav__icon md-icon"></span>
             自然语言处理的应用
           </label>
@@ -2944,10 +3422,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_1" >
         
           
-          <label class="md-nav__link" for="__nav_8_2_1" id="__nav_8_2_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_3_1" id="__nav_8_3_1_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -2959,8 +3437,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_2_1">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_1">
             <span class="md-nav__icon md-icon"></span>
             RAG
           </label>
@@ -3059,10 +3537,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_3" >
         
           
-          <label class="md-nav__link" for="__nav_8_2_3" id="__nav_8_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_3_3" id="__nav_8_3_3_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -3074,8 +3552,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_3">
             <span class="md-nav__icon md-icon"></span>
             大模型
           </label>
@@ -3088,11 +3566,33 @@
   
   
     <li class="md-nav__item">
-      <a href="../%E6%9C%89%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83/" class="md-nav__link">
+      <a href="../SFT/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    有监督微调
+    有监督微调 (SFT)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Prompt-based_Learning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Prompt-based Learning（基于提示的学习）
     
   </span>
   
@@ -3115,6 +3615,28 @@
   
   <span class="md-ellipsis">
     大模型的评估方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%AD%E5%B9%BB%E8%A7%89%E7%9A%84%E8%A7%A3%E9%87%8A/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    大模型中幻觉（Hallucination）的解释
     
   </span>
   
@@ -3166,6 +3688,83 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      定义
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      ELMo 与传统词向量的区别
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elmo_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      ELMo 的模型架构
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ELMo 的模型架构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      (1) 词嵌入层
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lstm" class="md-nav__link">
+    <span class="md-ellipsis">
+      (2) 双向 LSTM 层
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      (3) 加权组合层
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elmo-nlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      ELMo 在 NLP 任务中的应用
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3182,7 +3781,80 @@
 
   <h1>ELMo模型</h1>
 
-
+<h2 id="_1">定义</h2>
+<p>ELMo 通过双向 LSTM（BiLSTM）语言模型生成单词的动态词表示，使得相同的单词在不同的上下文中可以具有不同的向量表示。</p>
+<h2 id="elmo">ELMo 与传统词向量的区别</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>传统词向量（Word2Vec/GloVe）</th>
+<th>ELMo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>向量类型</strong></td>
+<td>静态词向量</td>
+<td>动态词向量</td>
+</tr>
+<tr>
+<td><strong>上下文感知</strong></td>
+<td>无上下文信息</td>
+<td>依赖上下文</td>
+</tr>
+<tr>
+<td><strong>模型结构</strong></td>
+<td>基于共现统计</td>
+<td>预训练语言模型（BiLSTM）</td>
+</tr>
+<tr>
+<td><strong>词义歧义处理</strong></td>
+<td>不能区分不同上下文的词义</td>
+<td>同一单词在不同上下文中有不同的表示</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>词级别的任务</td>
+<td>需要上下文的 NLP 任务，如命名实体识别、语义分析</td>
+</tr>
+</tbody>
+</table>
+<h2 id="elmo_1">ELMo 的模型架构</h2>
+<p>ELMo 的核心是一种 <strong>基于双向 LSTM 训练的语言模型（BiLSTM Language Model）</strong>，其架构包括以下几部分：</p>
+<p><img alt="这是图片" src="../img/ELMo/ELMo-1.jpeg" width="700" /></p>
+<h3 id="1">(1) 词嵌入层</h3>
+<p>首先，输入句子的每个单词都会转换成一个初始的静态词向量，通常是字符级 CNN（Character CNN）生成的词嵌入。</p>
+<h3 id="2-lstm">(2) 双向 LSTM 层</h3>
+<p>使用一个 <strong>双向 LSTM（BiLSTM）</strong> 来建模文本的上下文信息：</p>
+<ul>
+<li><strong>前向 LSTM</strong>：从左到右读取句子，生成前向隐藏状态。</li>
+<li><strong>后向 LSTM</strong>：从右到左读取句子，生成后向隐藏状态。</li>
+<li>最终，每个单词的表示由前向和后向 LSTM 产生的隐藏状态拼接而成。</li>
+</ul>
+<h3 id="3">(3) 加权组合层</h3>
+<p>ELMo 允许任务自适应地调整不同层的表示权重，以提供最优的词向量表示：</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">ELMo_k = \gamma \sum_{i=0}^{L} s_i h_{i,k}</div>
+<script type="math/tex; mode=display">ELMo_k = \gamma \sum_{i=0}^{L} s_i h_{i,k}</script>
+</div>
+<p>其中：</p>
+<ul>
+<li><span class="arithmatex"><span class="MathJax_Preview"> h_{i,k} </span><script type="math/tex"> h_{i,k} </script></span> 是第 <span class="arithmatex"><span class="MathJax_Preview"> i </span><script type="math/tex"> i </script></span> 层 LSTM 对第 <span class="arithmatex"><span class="MathJax_Preview"> k </span><script type="math/tex"> k </script></span> 个单词的表示。</li>
+<li><span class="arithmatex"><span class="MathJax_Preview"> s_i </span><script type="math/tex"> s_i </script></span> 是训练过程中学习到的权重。</li>
+<li><span class="arithmatex"><span class="MathJax_Preview"> \gamma </span><script type="math/tex"> \gamma </script></span> 是一个可学习的缩放参数。</li>
+</ul>
+<p>最终，ELMo 生成的词向量是多个 LSTM 层输出的加权组合，使其能够适应不同的 NLP 任务。</p>
+<hr />
+<h2 id="elmo-nlp">ELMo 在 NLP 任务中的应用</h2>
+<p>ELMo 提供的上下文词向量可以用于多种 NLP 任务，包括：</p>
+<ul>
+<li><strong>命名实体识别（NER）</strong>：ELMo 可以捕捉词的语境信息，提高实体识别的准确率。</li>
+<li><strong>文本分类</strong>：如情感分析、新闻分类等，ELMo 提供更好的特征表示。</li>
+<li><strong>机器翻译</strong>：可以更好地理解句子结构，提高翻译质量。</li>
+<li><strong>问答系统（QA）</strong>：帮助模型更准确地理解问题和答案之间的语义关系。</li>
+<li><strong>阅读理解（SQuAD）</strong>：在 SQuAD 任务上 ELMo 取得了显著提升。</li>
+</ul>
 
 
 

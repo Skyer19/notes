@@ -225,18 +225,10 @@ nav:
             - '有监督微调 (SFT)': './nlp/SFT.md'
             - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
             - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
-            - '大模型中幻觉（Hallucination）的解释': './nlp/大模型中幻觉的解释.md'
-
-        # - Pre-training models:
-        #   - Encoder model:
-        #     - 'BERT': ./Courses/nlp/Pre-training_models/encoder/BERT.md
-        #   - Decoder model:
-        #     - 'Method': ./Courses/nlp/Pre-training_models/decoder/Learning_methods.md
-        #   - Encoder-Decoder model:
-        #     - 'Method': ./Courses/nlp/Pre-training_models/encoder-decoder/method.md
-        # - 'Transformer': ./Courses/nlp/transformer.md
-   
-    
+            - '大模型中幻觉（Hallucination）的解释': './nlp/大模型中幻觉的解释.md'   
+    - 计算机视觉:
+      - 'Stable Diffusion': ./cv/Stable_Diffusion.md
+      - 'Vision Transformer': ./cv/Vision_Transformer.md
     # - About: 'about.md'
 
 

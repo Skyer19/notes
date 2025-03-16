@@ -206,6 +206,7 @@ nav:
           - 'Transformer': ./nlp/Transformer模型.md
           - '位置编码': ./nlp/位置编码.md
           - Attention:
+            - 'Attention': ./nlp/Attention.md
             - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
             - 'Masked-Attention': ./nlp/Masked-Attention.md
           - Encoder-only:
@@ -228,12 +229,16 @@ nav:
             - 'RAG中的重排序': './nlp/RAG/RAG中的重排序.md'
 
           # - 大模型:
+          - 'MoE': './nlp/MoE.md'
           - 'SFT': './nlp/SFT.md'
           - 'RLHF': './nlp/RLHF.md'
           - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
           - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
           - '大模型中幻觉（Hallucination）的解释': './nlp/大模型中幻觉的解释.md' 
-          - 'Deepseck': './nlp/Deepseck.md'  
+          - 'DeepSeek': './nlp/DeepSeek.md'  
+          - 智能体（Agent）:
+            - 'Agent介绍': './nlp/Agent介绍.md'
+            - 'Agent的训练': './nlp/Agent的训练.md'
           
           - 搜索:
             - '搜索介绍': './nlp/搜索系统.md'

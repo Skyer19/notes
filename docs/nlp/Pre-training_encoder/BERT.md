@@ -10,10 +10,38 @@ BERT 是 Google 在 2018 年提出的一种基于 Transformer 的预训练语言
 BERT 输入包含三个部分：
 
 - **Token Embeddings**：将文本中的每个单词转换为固定维度的向量。
+
+<pre>
+输入句子："I love NLP"
+Token → ["[CLS]", "I", "love", "N", "##LP", "[SEP]"]
+每个 token 都会被映射成一个 768 维（BERT base）的向量
+</pre>
+---
 - **Segment Embeddings**：用于区分不同的句子。
+<pre>
+输入句子对：["I love NLP", "It is amazing"]
+Token → ["[CLS]", "I", "love", "N", "##LP", "[SEP]", "It", "is", "amazing", "[SEP]"]
+Segment → [0,      0,   0,     0,   0,       0,       1,    1,   1,        1]
+</pre>
+---
 - **Position Embeddings**：为每个 token 加入位置信息，使 Transformer 了解单词的顺序。
+    - 把位置也看作一种词，用一个 可训练的嵌入矩阵 来表示每个位置
+
+<pre>
+Token → ["[CLS]", "I", "love", "N", "##LP", "[SEP]"]
+位置 →   [   0   ,  1 ,   2  ,  3 ,   4  ,    5   ]
+每个位置都有一个对应向量，向量是模型训练中学习到的
+</pre>
+---
 
 BERT 通过多个 Transformer 层来计算这些嵌入，并利用多头注意力机制（Multi-Head Attention）来捕捉复杂的语义信息。
+
+<pre>
+[Input Text] → [Tokenizer] → [Embedding Layer] → [N x Transformer Encoder Layer] → [Output]
+
+       ↓                    ↓                         ↓                          ↓
+["我", "喜欢", "自然语言"] → [CLS] 我 喜 欢 自 然 ... [SEP] → 多层编码 → 输出每个 token 的语义表示
+</pre>
 
 ## BERT 的训练目标
 Masked Language Model（MLM）
@@ -46,3 +74,40 @@ $$L_{NSP} = - [y \log P(A | B) + (1 - y) \log (1 - P(A | B))]$$
 - Token labeling: Putting a classification layer on top of token vectors. 
 - Sentence pair classification: Giving multiple sentences as input. 
 - Question answering: Labeling the tokens in the candidate answer span. 
+
+## BERT 的变种
+| 方向             | 代表模型                                              | 改进点                                  |
+|------------------|-------------------------------------------------------|-----------------------------------------|
+| 轻量化/高效训练  | DistilBERT, TinyBERT, MobileBERT, ALBERT              | 模型压缩、参数共享、蒸馏               |
+| 预训练优化       | RoBERTa, ELECTRA, SpanBERT                            | 去掉 NSP、更好 Masking、更强目标       |
+| 结构增强         | DeBERTa, ERNIE, Funnel Transformer                    | 改进 attention、引入知识、金字塔结构   |
+| 跨语言 / 多语种  | mBERT, XLM, XLM-R                                     | 多语种训练、更强跨语言迁移             |
+| 多模态           | VisualBERT, UNITER, LXMERT                            | 文本 + 图像 输入                        |
+| 长文本处理       | Longformer, BigBird, Transformer-XL                  | 处理 >512 token 的上下文               |
+| 领域定制         | BioBERT, SciBERT, ClinicalBERT                        | 医学、科学、法律等专业语料训练         |
+
+### 最新变种
+
+DeBERTa
+
+🔸 **（1）解耦注意力（Disentangled Attention）**  
+- **BERT**：词语的表示 = 词向量 + 位置编码，一起送入 Attention。  
+- **DeBERTa**：将“词语语义”和“位置”分开建模，分别计算注意力影响：  
+  - Content-to-Content  
+  - Content-to-Position  
+  - Position-to-Content  
+- ⬆️ 结果：模型能更精准地理解句法结构和语义。
+
+---
+
+🔸 **（2）相对位置编码（Relative Positional Bias）**  
+- **BERT** 使用的是绝对位置索引，如 token 在第几位。  
+- **DeBERTa** 改用类似 Transformer-XL 的“相对距离偏移”：  
+  - 更适合捕捉句子中词之间的相对语法/逻辑关系。  
+  - 表现出更强的泛化性。
+
+---
+
+🔸 **（3）增强型 Masked LM（DeBERTa V3 新加）**  
+- 类似于 ELECTRA 的思想：在训练时引入 decoder 判断预测质量。  
+- 提高了表示学习能力，尤其是 fine-tune 效果更强。

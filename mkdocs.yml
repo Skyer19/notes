@@ -134,7 +134,7 @@ nav:
           - 'Transformer': ./Courses/nlp/transformer.md
           - 'Gene2Vec': ./Project/相关方法和模型/Gene2Vec.md
           - 'scBERT': ./Project/相关方法和模型/scBERT.md
-          - 'Flash-Attention Blocks': ./Project/相关方法和模型/Flash-Attention_Blocks.md          
+          - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md          
         - 4.scGPT: 
           - 'scGPT': ./Project/scGPT/scGPT.md
           - '单细胞多组学': ./Project/scGPT/单细胞多组学.md
@@ -143,18 +143,18 @@ nav:
           - '生成式预训练模型': ./Project/scGPT/生成式预训练模型.md
 
           # - 'Pipeline': ./Project/scGPT/scGPT_pipeline.md
-          - scGPT code Package:
-            - Modules:
-                - 'scgpt.model package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.model_package.md
-                - 'scgpt.scbank package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.scbank_package.md           
-                - 'scgpt.tasks package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.tasks_package.md
-                - 'scgpt.tokenizer package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.tokenizer_package.md               
-                - 'scgpt.utils package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.utils_package.md 
-            - 'scgpt.data_collator': ./Project/scGPT/code/scgpt.data_collator.md   
-            - 'scgpt.data_sampler': ./Project/scGPT/code/scgpt.data_sampler.md   
-            - 'scgpt.loss': ./Project/scGPT/code/scgpt.loss.md   
-            - 'scgpt.preprocess': ./Project/scGPT/code/scgpt.preprocess.md
-            - 'scgpt.trainer': ./Project/scGPT/code/scgpt.trainer.md
+          # - scGPT code Package:
+          #   - Modules:
+          #       - 'scgpt.model package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.model_package.md
+          #       - 'scgpt.scbank package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.scbank_package.md           
+          #       - 'scgpt.tasks package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.tasks_package.md
+          #       - 'scgpt.tokenizer package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.tokenizer_package.md               
+          #       - 'scgpt.utils package': ./Project/scGPT/code/Modules/scGPT_code_scgpt.utils_package.md 
+          #   - 'scgpt.data_collator': ./Project/scGPT/code/scgpt.data_collator.md   
+          #   - 'scgpt.data_sampler': ./Project/scGPT/code/scgpt.data_sampler.md   
+          #   - 'scgpt.loss': ./Project/scGPT/code/scgpt.loss.md   
+          #   - 'scgpt.preprocess': ./Project/scGPT/code/scgpt.preprocess.md
+          #   - 'scgpt.trainer': ./Project/scGPT/code/scgpt.trainer.md
         - 'paperReading': ./Project/paperReading.md
     - Finance:
         - '基本金融知识': ./Finance/1-基本金融知识.md
@@ -199,9 +199,15 @@ nav:
           # - 'NNLM模型': ./nlp/NNLM模型.md
           - 'Word2Vec模型': ./nlp/Word2Vec模型.md
           - 'ELMo模型': ./nlp/ELMo模型.md
+        - 'BPE': ./nlp/BPE.md
+        
           # - 'Transformer': ./nlp/Transformer模型.md
         - Transformer 架构:
           - 'Transformer': ./nlp/Transformer模型.md
+          - '位置编码': ./nlp/位置编码.md
+          - Attention:
+            - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
+            - 'Masked-Attention': ./nlp/Masked-Attention.md
           - Encoder-only:
             - 'Introduction': ./nlp/Pre-training_encoder/Introduction.md
             - '双向自注意力机制': ./nlp/Pre-training_encoder/双向自注意力机制.md
@@ -215,20 +221,27 @@ nav:
           - Encoder-Decoder:
             - 'Introduction': ./nlp/Pre-training_encoder-decoder/Introduction.md
             - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md       
-            - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
+            # - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
         - 自然语言处理的应用:
           - RAG: 
             - 'RAG介绍': './nlp/RAG/RAG介绍.md'
             - 'RAG中的重排序': './nlp/RAG/RAG中的重排序.md'
-          - '搜索介绍': './nlp/搜索系统.md'
-          - 大模型:
-            - '有监督微调 (SFT)': './nlp/SFT.md'
-            - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
-            - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
-            - '大模型中幻觉（Hallucination）的解释': './nlp/大模型中幻觉的解释.md'   
+
+          # - 大模型:
+          - 'SFT': './nlp/SFT.md'
+          - 'RLHF': './nlp/RLHF.md'
+          - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
+          - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
+          - '大模型中幻觉（Hallucination）的解释': './nlp/大模型中幻觉的解释.md' 
+          - 'Deepseck': './nlp/Deepseck.md'  
+          
+          - 搜索:
+            - '搜索介绍': './nlp/搜索系统.md'
     - 计算机视觉:
       - 'Stable Diffusion': ./cv/Stable_Diffusion.md
       - 'Vision Transformer': ./cv/Vision_Transformer.md
+    - 算法题目:
+      - 'LeetCode': ./Algorithm/LeetCode.md
     # - About: 'about.md'
 
 

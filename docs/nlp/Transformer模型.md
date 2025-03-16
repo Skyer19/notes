@@ -22,6 +22,23 @@
 
 ---
 
+| **特性**           | **双向 Transformer（Encoder-only 架构）** | **单向 Transformer（Decoder-only 架构）** |
+|--------------------|------------------------------------------|--------------------------------------------|
+| **信息流方向**     | 同时看到左右两侧                         | 只能看到左侧（或右侧）                      |
+| **主要任务**       | 文本理解（分类、问答、NER）              | 文本生成（对话、写作、翻译）                |
+| **计算方式**       | 依赖自注意力（Self-Attention）           | 依赖自回归（Auto-regressive）              |
+| **是否使用 Mask** | ❌ 否（全序列可见）                       | ✅ 是（使用 Causal Mask 遮住未来）          |
+| **代表模型**       | BERT、T5（编码器）                       | GPT、T5（解码器）                           |
+
+<!-- | **训练方式** | 预测下一个单词（因果语言模型） | Masked Language Model（MLM，随机遮盖部分单词进行预测） | -->
+
+---
+
+- **Encoder-only** 适合需要深入理解文本的任务，如文本分类、情感分析、信息检索。
+- **Decoder-only** 适合需要生成文本的任务，如对话、续写、代码生成。
+- **Encoder-Decoder** 适用于输入到输出转换的任务，如机器翻译、摘要、问答。
+---
+
 | 任务类型              | 推荐架构       | 代表模型              |
 |--------------------|-------------|-------------------|
 | **文本分类**         | Encoder-only  | BERT, RoBERTa     |
@@ -35,27 +52,8 @@
 
 ---
 
-- **Encoder-only** 适合需要深入理解文本的任务，如文本分类、情感分析、信息检索。
-- **Decoder-only** 适合需要生成文本的任务，如对话、续写、代码生成。
-- **Encoder-Decoder** 适用于输入到输出转换的任务，如机器翻译、摘要、问答。
-
----
-
 ## 什么是 Transformer
 Transformer 模型本质上都是预训练语言模型，大都采用自监督学习 (Self-supervised learning) 的方式在大量生语料上进行训练，也就是说，训练这些 Transformer 模型完全不需要人工标注数据
-
-## 单向 Transformer vs. 双向 Transformer
-
-| **特性** | **单向 Transformer** | **双向 Transformer** |
-|------|-----------------|-----------------|
-| **信息流方向** | 只能看到左侧（或右侧） | 同时看到左右两侧 |
-| **主要任务** | 文本生成（对话、写作、翻译） | 文本理解（分类、问答、NER） |
-| **计算方式** | 依赖自回归（Auto-regressive） | 依赖自注意力（Self-Attention） |
-| **代表模型** | GPT、T5（解码器） | BERT、T5（编码器） |
-| **训练方式** | 预测下一个单词（因果语言模型） | Masked Language Model（MLM，随机遮盖部分单词进行预测） |
-
----
-
 
 ## Transformer的结构
 
@@ -190,10 +188,18 @@ $$PE_(pos,2i+1)=cos⁡(pos/10000^{2i/d})$$
 - $i$: index of the dimension. 
 - input = $Token\_embedding(x)$ + $position\_embedding(s)$. 
 
-## Masked Multi-head Self-attention
+
+## Decoder 中
+### Masked Multi-head Self-attention
 Masked MHA is a strategy to tell the model, during training, not to look at future tokens.
 use mask matrix，每一行代表一个时间步. 
 ![这是图片](./img/transformer/transformer_decoder_masked_MHA.jpg){ width="700" }
+
+### Cross Attention 
+
+- Every time decoding a token, we need to know which encoded words we should look at to decode the token.交叉注意力机制关注编码器的输出,以便融入输入序列的信息. 
+- Cross attention matrix：[T target sequence length, S source sequence length], 表示在生成目标语言的每个单词时，每个源语言单词对其的贡献大小. 
+- Query comes from the current decoder layer, and  use the key, value tensors from the last encoder layer. 
 
 ## Teacher forcing
 Teacher forcing指模型在预测下一个单词时会被强制使用真实的前一个单词。这可以帮助加速训练并提高模型的稳定性。
@@ -201,12 +207,4 @@ Teacher forcing指模型在预测下一个单词时会被强制使用真实的�
 - 当Teacher forcing的radio为100时，即强制在训练时始终使用真实的前一个单词
 - 当Teacher forcing的radio比较低时，是为了鼓励模型学会更加独立的生成文本。
 - Transformers使用Teacher forcing进行训练时, Teacher forcing的radio是可变的. 
-
-
-
-## Cross Attention 
-
-- Every time decoding a token, we need to know which encoded words we should look at to decode the token.交叉注意力机制关注编码器的输出,以便融入输入序列的信息. 
-- Cross attention matrix：[T target sequence length, S source sequence length], 表示在生成目标语言的每个单词时，每个源语言单词对其的贡献大小. 
-- Query comes from the current decoder layer, and  use the key, value tensors from the last encoder layer. 
 

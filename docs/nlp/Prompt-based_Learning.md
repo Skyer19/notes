@@ -55,7 +55,7 @@
 
 LLMs are able to do some reasoning if we show them examples of reasoning.
 
-![这是图片](/img/Pre-training_decoders/CoT-1.jpeg){ width="700" }
+![这是图片](./img/Pre-training_decoders/CoT-1.jpeg){ width="700" }
 
 ### Zero-shot chain-of-thought
-![这是图片](/img/Pre-training_decoders/CoT-2.jpeg){ width="700" }
+![这是图片](./img/Pre-training_decoders/CoT-2.jpeg){ width="700" }

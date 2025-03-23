@@ -3001,6 +3001,90 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      强化学习
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="强化学习">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      基本组成
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#policy-gradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      Policy Gradient(策略梯度)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#policy-gradient_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Policy Gradient 流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Policy Gradient 流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reinforce" class="md-nav__link">
+    <span class="md-ellipsis">
+      REINFORCE 算法的基本形式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      改进：使用 baseline
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      改进：引入折扣因子
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantage-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      改进：使用 Advantage Function（优势函数）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ppo" class="md-nav__link">
     <span class="md-ellipsis">
       PPO算法
@@ -3623,6 +3707,90 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      强化学习
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="强化学习">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      基本组成
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#policy-gradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      Policy Gradient(策略梯度)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#policy-gradient_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Policy Gradient 流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Policy Gradient 流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reinforce" class="md-nav__link">
+    <span class="md-ellipsis">
+      REINFORCE 算法的基本形式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      改进：使用 baseline
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      改进：引入折扣因子
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantage-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      改进：使用 Advantage Function（优势函数）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ppo" class="md-nav__link">
     <span class="md-ellipsis">
       PPO算法
@@ -3678,6 +3846,144 @@
 <li>训练奖励模型（Reward Model）：用这些评分数据训练一个“奖励模型”，这个模型可以判断某个回答的好坏程度。</li>
 <li>强化学习（PPO）：使用策略优化算法（如 Proximal Policy Optimization，PPO），在奖励模型的指导下对原模型做强化学习调整</li>
 </ul>
+<h2 id="_3">强化学习</h2>
+<h3 id="_4">基本组成</h3>
+<ul>
+<li>actor (即policy gradient要学习的对象, 是我们可以控制的部分)</li>
+<li>环境 environment (给定的，无法控制)</li>
+<li>
+<p>回报函数 reward function (无法控制)</p>
+</li>
+<li>
+<p>Policy of actor <span class="arithmatex"><span class="MathJax_Preview">\pi</span><script type="math/tex">\pi</script></span>: Policy 可以理解为一个包含参数 <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> 的神经网络，该网络将观察到的变量作为模型的输入，基于概率输出对应的行动action</p>
+</li>
+<li>Episode: 从开始到结束的一个完整的回合</li>
+<li>actor的目标: 最大化总收益reward</li>
+<li>Trajectory τ: 行动action和状态state的序列</li>
+</ul>
+<h3 id="policy-gradient">Policy Gradient(策略梯度)</h3>
+<p>在PG算法中，我们的Agent又被称为Actor</p>
+<p>Actor对于一个特定的任务，都有:</p>
+<ul>
+<li>策略π: 通常用一个神经网络表示，其参数为θ</li>
+<li>eposide: 从一个特定的状态state出发，一直到任务的结束，被称为一个完整的eposide，</li>
+<li>在eposide中的每一步，我们都能获得一个奖励r，一个完整的任务所获得的最终奖励被称为R</li>
+</ul>
+<p>序列τ所获得的奖励为每个阶段所得到的奖励的和，称为R(τ)。因此，在Actor的策略为π的情况下，所能获得的期望奖励为:</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\nabla \bar{R}_\theta = \sum_{π}R(π)P_{\theta}(π)
+</div>
+<script type="math/tex; mode=display">
+\nabla \bar{R}_\theta = \sum_{π}R(π)P_{\theta}(π)
+</script>
+</div>
+<p>我们的期望是调整Actor的策略π，使得期望奖励最大化，即使用梯度提升的方法更新我们的网络参数θ:</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\nabla \bar{R}_\theta = \sum_{π}R(π) \nabla  P_{\theta}(π)
+</div>
+<script type="math/tex; mode=display">
+\nabla \bar{R}_\theta = \sum_{π}R(π) \nabla  P_{\theta}(π)
+</script>
+</div>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+=&gt; \nabla \bar{R}_\theta = \mathbb{E}_{\tau \sim p_\theta(\tau)} \left[ R(\tau) \nabla_\theta \log p_\theta(\tau) \right] = \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} R(\tau_n) \nabla_\theta \log \pi_\theta(a_t^n \mid s_t^n)
+</div>
+<script type="math/tex; mode=display">
+=> \nabla \bar{R}_\theta = \mathbb{E}_{\tau \sim p_\theta(\tau)} \left[ R(\tau) \nabla_\theta \log p_\theta(\tau) \right] = \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} R(\tau_n) \nabla_\theta \log \pi_\theta(a_t^n \mid s_t^n)
+</script>
+</div>
+<ul>
+<li>令 <span class="arithmatex"><span class="MathJax_Preview">\tau</span><script type="math/tex">\tau</script></span> 表示一个轨迹（trajectory），即一连串的状态-动作对：<span class="arithmatex"><span class="MathJax_Preview">\tau = \{ (s_1, a_1), (s_2, a_2), \dots, (s_T, a_T) \}</span><script type="math/tex">\tau = \{ (s_1, a_1), (s_2, a_2), \dots, (s_T, a_T) \}</script></span></li>
+<li><span class="arithmatex"><span class="MathJax_Preview">p_\theta(\tau)</span><script type="math/tex">p_\theta(\tau)</script></span> 表示在当前策略参数 <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> 下生成该轨迹 <span class="arithmatex"><span class="MathJax_Preview">\tau</span><script type="math/tex">\tau</script></span> 的概率。</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">R(\tau)</span><script type="math/tex">R(\tau)</script></span> 表示整条轨迹的累计回报（可以是总奖励或折扣累计奖励）。</li>
+</ul>
+<h3 id="policy-gradient_1">Policy Gradient 流程</h3>
+<h4 id="reinforce">REINFORCE 算法的基本形式</h4>
+<ul>
+<li>首先给定 Policy <span class="arithmatex"><span class="MathJax_Preview">\pi</span><script type="math/tex">\pi</script></span></li>
+<li>
+<p>采集数据: 在给定当前策略 <span class="arithmatex"><span class="MathJax_Preview">\pi_\theta</span><script type="math/tex">\pi_\theta</script></span> 的情况下，智能体在环境中执行若干条轨迹 <span class="arithmatex"><span class="MathJax_Preview">\tau_1, \tau_2, \dots, \tau_N</span><script type="math/tex">\tau_1, \tau_2, \dots, \tau_N</script></span>，以收集数据。</p>
+<ul>
+<li>每条轨迹 <span class="arithmatex"><span class="MathJax_Preview">\tau_i</span><script type="math/tex">\tau_i</script></span> 由一系列状态-动作对组成，例如：<span class="arithmatex"><span class="MathJax_Preview">\tau_1 : (s_1^1, a_1^1), (s_2^1, a_2^1), \dots \quad \text{with return } R(\tau_1)</span><script type="math/tex">\tau_1 : (s_1^1, a_1^1), (s_2^1, a_2^1), \dots \quad \text{with return } R(\tau_1)</script></span></li>
+<li>其中 <span class="arithmatex"><span class="MathJax_Preview">(s_t^i, a_t^i)</span><script type="math/tex">(s_t^i, a_t^i)</script></span> 表示第 <span class="arithmatex"><span class="MathJax_Preview">i</span><script type="math/tex">i</script></span> 条轨迹中第 <span class="arithmatex"><span class="MathJax_Preview">t</span><script type="math/tex">t</script></span> 步的状态和动作，<span class="arithmatex"><span class="MathJax_Preview">R(\tau_i)</span><script type="math/tex">R(\tau_i)</script></span> 表示轨迹 <span class="arithmatex"><span class="MathJax_Preview">\tau_i</span><script type="math/tex">\tau_i</script></span> 的累计回报。</li>
+</ul>
+</li>
+<li>
+<p>更新参数: <span class="arithmatex"><span class="MathJax_Preview">\theta \leftarrow \theta + \eta \nabla \bar{R}(\theta)</span><script type="math/tex">\theta \leftarrow \theta + \eta \nabla \bar{R}(\theta)</script></span></p>
+<ul>
+<li>其中策略梯度的估计为：<span class="arithmatex"><span class="MathJax_Preview">\nabla \bar{R}(\theta) = \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} R(\tau_n) \nabla_\theta \log \pi_\theta(a_t^n \mid s_t^n)</span><script type="math/tex">\nabla \bar{R}(\theta) = \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} R(\tau_n) \nabla_\theta \log \pi_\theta(a_t^n \mid s_t^n)</script></span></li>
+<li><span class="arithmatex"><span class="MathJax_Preview">N</span><script type="math/tex">N</script></span> 是采样的轨迹数量；<span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span> 是第 <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span> 条轨迹 <span class="arithmatex"><span class="MathJax_Preview">\tau_n</span><script type="math/tex">\tau_n</script></span> 的步数；<span class="arithmatex"><span class="MathJax_Preview">\pi_\theta(a_t^n \mid s_t^n)</span><script type="math/tex">\pi_\theta(a_t^n \mid s_t^n)</script></span> 表示策略在状态 <span class="arithmatex"><span class="MathJax_Preview">s_t^n</span><script type="math/tex">s_t^n</script></span> 下选择动作 <span class="arithmatex"><span class="MathJax_Preview">a_t^n</span><script type="math/tex">a_t^n</script></span> 的概率；<span class="arithmatex"><span class="MathJax_Preview">R(\tau_n)</span><script type="math/tex">R(\tau_n)</script></span> 是整条轨迹 <span class="arithmatex"><span class="MathJax_Preview">\tau_n</span><script type="math/tex">\tau_n</script></span> 的累计回报；</li>
+</ul>
+</li>
+<li>
+<p>根据更新后的策略再采集数据</p>
+</li>
+<li>循环进行</li>
+</ul>
+<h4 id="baseline">改进：使用 baseline</h4>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\nabla \bar{R}(\theta) = \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} (R(\tau_n)-b) \nabla_\theta \log \pi_\theta(a_t^n \mid s_t^n)
+</div>
+<script type="math/tex; mode=display">
+\nabla \bar{R}(\theta) = \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} (R(\tau_n)-b) \nabla_\theta \log \pi_\theta(a_t^n \mid s_t^n)
+</script>
+</div>
+<ul>
+<li>一种很直觉的想法是：我们随机采样 N 次，将这 N 次采样结果的得分「求均值」并作为 baseline，即<span class="arithmatex"><span class="MathJax_Preview">b = E[R(\tau_n)]</span><script type="math/tex">b = E[R(\tau_n)]</script></span>，但这个方法的缺陷也很明显，只有当 N 足够大时，方差才能足够小。</li>
+<li>PPO 的处理方式是：使用一个神经网络 Critic 去拟合这个均值（而不是直接叠加），从而减小方差。</li>
+<li>ReMax 的处理方式是：使用「当前策略」认为最好的行为来当作 baseline 值。</li>
+</ul>
+<h4 id="_5">改进：引入折扣因子</h4>
+<p>将总回报替换为从当前时间步开始的累计回报：
+$$
+R_t^n = \sum_{t'=t}^{T_n} r_{t'}^n
+$$</p>
+<p>进一步加入折扣因子 <span class="arithmatex"><span class="MathJax_Preview">\gamma</span><script type="math/tex">\gamma</script></span> 后变为：
+$$
+R_t^n = \sum_{t'=t}^{T_n} \gamma^{t'-t} r_{t'}^n
+$$</p>
+<p>于是梯度变为：</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\nabla_\theta \bar{R}_\theta \approx \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} \left( R_t^n - b \right) \nabla_\theta \log \pi_\theta(a_t^n | s_t^n)
+</div>
+<script type="math/tex; mode=display">
+\nabla_\theta \bar{R}_\theta \approx \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} \left( R_t^n - b \right) \nabla_\theta \log \pi_\theta(a_t^n | s_t^n)
+</script>
+</div>
+<h4 id="advantage-function">改进：使用 Advantage Function（优势函数）</h4>
+<p>定义优势函数为：
+$$
+A^\theta(s_t, a_t) = Q^\pi(s_t, a_t) - V^\pi(s_t)
+$$</p>
+<p>其中：</p>
+<ul>
+<li><span class="arithmatex"><span class="MathJax_Preview">Q^\pi(s_t, a_t)</span><script type="math/tex">Q^\pi(s_t, a_t)</script></span>：表示在状态 <span class="arithmatex"><span class="MathJax_Preview">s_t</span><script type="math/tex">s_t</script></span> 下采取动作 <span class="arithmatex"><span class="MathJax_Preview">a_t</span><script type="math/tex">a_t</script></span> 后，按照策略 <span class="arithmatex"><span class="MathJax_Preview">\pi</span><script type="math/tex">\pi</script></span> 所能获得的期望回报；</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">V^\pi(s_t)</span><script type="math/tex">V^\pi(s_t)</script></span>：表示在状态 <span class="arithmatex"><span class="MathJax_Preview">s_t</span><script type="math/tex">s_t</script></span> 下，按照策略 <span class="arithmatex"><span class="MathJax_Preview">\pi</span><script type="math/tex">\pi</script></span> 执行的平均期望回报；</li>
+<li>二者的差值被称为 <strong>优势函数（Advantage Function）</strong>：衡量在当前状态下，采取某个动作相较于平均策略行为到底“好”多少。</li>
+</ul>
+<p>策略梯度变为：</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\nabla_\theta \bar{R}_\theta \approx \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} A^\theta(s_t^n, a_t^n) \nabla_\theta \log \pi_\theta(a_t^n | s_t^n)
+</div>
+<script type="math/tex; mode=display">
+\nabla_\theta \bar{R}_\theta \approx \frac{1}{N} \sum_{n=1}^{N} \sum_{t=1}^{T_n} A^\theta(s_t^n, a_t^n) \nabla_\theta \log \pi_\theta(a_t^n | s_t^n)
+</script>
+</div>
+<p>优势函数近似为带折扣的回报减去状态值函数：</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+A_t^n \approx \sum_{t'=t}^{T_n} \gamma^{t'-t} r_{t'}^n - V(s_t^n)
+</div>
+<script type="math/tex; mode=display">
+A_t^n \approx \sum_{t'=t}^{T_n} \gamma^{t'-t} r_{t'}^n - V(s_t^n)
+</script>
+</div>
 <h2 id="ppo">PPO算法</h2>
 <h2 id="dpo">DPO算法</h2>
 <h2 id="grpo">GRPO算法</h2>

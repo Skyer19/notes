@@ -225,7 +225,12 @@ nav:
             # - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
         - 大模型调整方法:
           - 'SFT': './nlp/SFT.md'
-          - 'RLHF': './nlp/RLHF.md'
+          - RLHF: 
+            - 'RLHF介绍': './nlp//RLHF/RLHF介绍.md'
+            - 'PG': './nlp/RLHF/PG.md'
+            - 'PPO': './nlp/RLHF/PPO.md'
+            - 'DPO': './nlp/RLHF/DPO.md'          
+            - 'GRPO': './nlp/RLHF/GRPO.md'   
           - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
         - 大模型:
           - 'MoE': './nlp/MoE.md'

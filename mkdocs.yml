@@ -240,6 +240,8 @@ nav:
           - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
           - '大模型中的幻觉': './nlp/大模型中幻觉的解释.md' 
           - 'DeepSeek': './nlp/DeepSeek.md' 
+          # - 分布式训练:
+          - '分布式训练': './nlp/分布式训练.md'
         - RAG: 
           - 'RAG介绍': './nlp/RAG/RAG介绍.md'
           - 'RAG中的重排序': './nlp/RAG/RAG中的重排序.md'
@@ -253,8 +255,8 @@ nav:
     - 计算机视觉:
       - 'Stable Diffusion': ./cv/Stable_Diffusion.md
       - 'Vision Transformer': ./cv/Vision_Transformer.md
-    - 算法题目:
-      - 'LeetCode': ./Algorithm/LeetCode.md
+    # - 算法题目:
+    #   - 'LeetCode': ./Algorithm/LeetCode.md
     - 多模态:
       - '多模态': ./多模态/多模态介绍.md
     # - About: 'about.md'

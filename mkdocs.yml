@@ -175,6 +175,7 @@ nav:
           - 'Normalisation': ./MachineLeanring/Basic/Normalisation.md
           - 'Bias-variance': ./MachineLeanring/Basic/Bias-variance.md
           - '模型评估': ./MachineLeanring/Basic/ModelEvaluation.md
+          - '过拟合和欠拟合': ./MachineLeanring/Basic/OverfittingAndUnderfitting.md
         - Supervised Learning(监督学习):
           - 'KNN': ./MachineLeanring/SupervisedLearning/KNN.md
           - 'Decision Tree': ./MachineLeanring/SupervisedLearning/DecisionTrees.md
@@ -199,32 +200,39 @@ nav:
           # - 'NNLM模型': ./nlp/NNLM模型.md
           - 'Word2Vec模型': ./nlp/Word2Vec模型.md
           - 'ELMo模型': ./nlp/ELMo模型.md
-        - 'BPE': ./nlp/BPE.md
+        - Tokenizer方法:
+          - 'WordPiece': ./nlp/WordPiece.md
+          - 'BPE': ./nlp/BPE.md
         
           # - 'Transformer': ./nlp/Transformer模型.md
-        - Transformer 架构:
-          - 'Transformer': ./nlp/Transformer模型.md
-          - '位置编码': ./nlp/位置编码.md
-          - Attention:
-            - 'Attention': ./nlp/Attention.md
-            - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
-            - 'Masked-Attention': ./nlp/Masked-Attention.md
-          - Encoder-only:
-            - 'Introduction': ./nlp/Pre-training_encoder/Introduction.md
-            - '双向自注意力机制': ./nlp/Pre-training_encoder/双向自注意力机制.md
-            - 'BERT': ./nlp/Pre-training_encoder/BERT.md
-            - 'RoBERTa': ./nlp/Pre-training_encoder/RoBERTa.md
-            - '解码时的策略': ./nlp/Pre-training_encoder/解码时的策略.md
-          - Decoder-only:
-            - 'Introduction': ./nlp/Pre-training_decoder/Introduction.md
-            - 'Method': ./nlp/Pre-training_decoder/Learning_methods.md
-            - 'LLaMA': ./nlp/Pre-training_decoder/LLaMA.md
-          - Encoder-Decoder:
-            - 'Introduction': ./nlp/Pre-training_encoder-decoder/Introduction.md
-            - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md       
-            # - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
+        - Transformer:
+          - 'Transformer模型': ./nlp/Transformer模型.md
+          - Transformer结构:
+            - '位置编码': ./nlp/位置编码.md
+            - Attention:
+              - 'Attention': ./nlp/Attention.md
+              - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
+              - 'Masked-Attention': ./nlp/Masked-Attention.md
+              - '双向自注意力机制': ./nlp/双向自注意力机制.md
+            - 'Norm': ./nlp/Norm.md
+          - Transformer结构应用:
+            - Encoder-only:
+              - 'Introduction': ./nlp/Pre-training_encoder/Introduction.md
+              - 'BERT': ./nlp/Pre-training_encoder/BERT.md
+              - 'RoBERTa': ./nlp/Pre-training_encoder/RoBERTa.md
+              - '解码时的策略': ./nlp/Pre-training_encoder/解码时的策略.md
+            - Decoder-only:
+              - 'Introduction': ./nlp/Pre-training_decoder/Introduction.md
+              - 'Method': ./nlp/Pre-training_decoder/Learning_methods.md
+              - 'LLaMA': ./nlp/Pre-training_decoder/LLaMA.md
+            - Encoder-Decoder:
+              - 'Introduction': ./nlp/Pre-training_encoder-decoder/Introduction.md
+              - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md       
+              # - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
         - 大模型调整方法:
-          - 'SFT': './nlp/SFT.md'
+          - 微调方法:
+            - 'FFT(全微调)': './nlp/SFT/FFT.md'
+            - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
           - RLHF: 
             - 'RLHF介绍': './nlp//RLHF/RLHF介绍.md'
             - 'PG': './nlp/RLHF/PG.md'

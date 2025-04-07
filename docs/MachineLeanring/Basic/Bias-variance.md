@@ -15,10 +15,4 @@ Variance:
 - 表示不同的训练集训练出的模型的输出值之间的差异
 - 越高 -> 当前模型不能在其他数据集上有好的效果；越低 -> 对数据的你拟合效果好
 
-Underfit & Overfit：
-
-- Underfit: low variance/high bias 
-- Overfit: high variance/low bias
-
-
 

@@ -36,7 +36,9 @@ $$f(x)=ReLU(x)$$
 
 ### Softmax
 
-$$f(x)=Softmax(z_{i}) = \frac{e^{z_{i}}{\sum^{K}e^{z_{i}}$$
+$$
+f(x) = Softmax(z_{i}) = \frac{e^{z_{i}}}{\sum^{K}e^{z_{i}}}
+$$
 
 ## 激活函数的常见应用
 

@@ -267,6 +267,8 @@ nav:
     #   - 'LeetCode': ./Algorithm/LeetCode.md
     - 多模态:
       - '多模态': ./多模态/多模态介绍.md
+    - 机器人:
+      - '概念介绍': ./robotics/概念介绍.md
     # - About: 'about.md'
 
 

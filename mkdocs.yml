@@ -110,6 +110,7 @@ nav:
         - 'Python常用指令': ./Python/Python常用指令.md
         - 'wandb使用': ./Python/wandb使用.md
         - 'DataFrame': ./Python/dataFrame使用.md
+        - 'Jupyter Notebook': ./Linux/Jupyter_Notebook.md
     - Linux:
         - '终端命令': ./Linux/终端命令.md
         - '文件(目录)操作': ./Linux/文件(目录)操作.md
@@ -117,8 +118,7 @@ nav:
         - 'tmux命令': ./Linux/tmux命令.md
         - 'pip使用': ./Linux/pip使用.md
         - 'conda使用': ./Linux/conda使用.md
-        - 'Jupyter Notebook': ./Linux/Jupyter_Notebook.md
-
+  
     - Project:
         - 1.基础知识: 
           - '名词解释': ./Project/基础知识/名词解释.md
@@ -268,7 +268,7 @@ nav:
     - 多模态:
       - '多模态': ./多模态/多模态介绍.md
     - 机器人:
-      - '概念介绍': ./robotics/概念介绍.md
+      - '机器人运动': ./robotics/机器人运动.md
     - 推荐:
       - '推荐': ./推荐/推荐概念.md
     # - About: 'about.md'

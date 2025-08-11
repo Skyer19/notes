@@ -111,6 +111,7 @@ nav:
         - 'wandb使用': ./Python/wandb使用.md
         - 'DataFrame': ./Python/dataFrame使用.md
         - 'Jupyter Notebook': ./Linux/Jupyter_Notebook.md
+        - 'Json': ./Python/Json.md
     - Linux:
         - '终端命令': ./Linux/终端命令.md
         - '文件(目录)操作': ./Linux/文件(目录)操作.md

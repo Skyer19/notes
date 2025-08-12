@@ -70,8 +70,8 @@ markdown_extensions:
   - pymdownx.caret
   - pymdownx.critic
   - pymdownx.details
-  - pymdownx.emoji:                                 # 表情支持
-      emoji_generator: !!python/name:pymdownx.emoji.to_svg
+  # - pymdownx.emoji:                                 # 表情支持
+      # emoji_generator: !!python/name:pymdownx.emoji.to_svg
   # - pymdownx.inlinehilite
   - pymdownx.magiclink
   - pymdownx.mark
@@ -273,6 +273,7 @@ nav:
     - 推荐:
       - '推荐': ./推荐/推荐概念.md
     # - About: 'about.md'
+
 
 
 

@@ -4,7 +4,7 @@ WordPiece 是 BERT 采用的子词（subword）分词算法，是 BPE 的一个�
 
 ## 核心思想
 
-与 BPE 按字符对频率合并不同，WordPiece 每次选择**能最大化语料似然**的 token 对进行合并。合并 $A$、$B$ 为 $AB$ 的收益用互信息式打分：
+与 BPE 按字符对频率合并不同，WordPiece 每次选择 **能最大化语料似然** 的 token 对进行合并。合并 $A$、$B$ 为 $AB$ 的收益用互信息式打分：
 
 $\text{score}(A,B) = \frac{C(AB)}{C(A)\,C(B)}$
 

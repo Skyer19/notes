@@ -198,72 +198,56 @@ nav:
     - 自然语言处理:
         - 语言模型的发展:
           - '语言模型发展概述': ./nlp/语言模型发展概述.md
-          # - '统计语言模型': ./nlp/统计语言模型.md
-          # - 'NNLM模型': ./nlp/NNLM模型.md
+          - '统计语言模型': ./nlp/统计语言模型.md
+          - 'NNLM模型': ./nlp/NNLM模型.md
           - 'Word2Vec模型': ./nlp/Word2Vec模型.md
           - 'ELMo模型': ./nlp/ELMo模型.md
         - Tokenizer方法:
+          - '分词概述': ./nlp/分词概述.md
           - 'WordPiece': ./nlp/WordPiece.md
           - 'BPE': ./nlp/BPE.md
-        
-          # - 'Transformer': ./nlp/Transformer模型.md
         - Transformer:
           - 'Transformer模型': ./nlp/Transformer模型.md
-          - Transformer结构:
-            - '位置编码': ./nlp/位置编码.md
-            - Attention:
-              - 'Attention': ./nlp/Attention.md
-              - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
-              - 'Masked-Attention': ./nlp/Masked-Attention.md
-              - '双向自注意力机制': ./nlp/双向自注意力机制.md
-            - 'Norm': ./nlp/Norm.md
-          - Transformer结构应用:
-            - Encoder-only:
-              - 'Introduction': ./nlp/Pre-training_encoder/Introduction.md
-              - 'BERT': ./nlp/Pre-training_encoder/BERT.md
-              - 'RoBERTa': ./nlp/Pre-training_encoder/RoBERTa.md
-              - '解码时的策略': ./nlp/Pre-training_encoder/解码时的策略.md
-            - Decoder-only:
-              - 'Introduction': ./nlp/Pre-training_decoder/Introduction.md
-              - 'Method': ./nlp/Pre-training_decoder/Learning_methods.md
-              - 'LLaMA': ./nlp/Pre-training_decoder/LLaMA.md
-            - Encoder-Decoder:
-              - 'Introduction': ./nlp/Pre-training_encoder-decoder/Introduction.md
-              - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md       
-              # - 'T5': ./nlp/Pre-training_encoder-decoder/T5.md       
-        - 大模型调整方法:
-          - 微调方法:
-            - 'FFT(全微调)': './nlp/SFT/FFT.md'
-            - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
-          - RLHF: 
-            - 'RLHF介绍': './nlp/RLHF/RLHF介绍.md'
-            - 'PG': './nlp/RLHF/PG.md'
-            - 'PPO': './nlp/RLHF/PPO.md'
-            - 'DPO': './nlp/RLHF/DPO.md'          
-            - 'GRPO': './nlp/RLHF/GRPO.md'   
-          - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
+          - '位置编码': ./nlp/位置编码.md
+          - 'Attention': ./nlp/Attention.md
+          - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
+          - '双向自注意力机制': ./nlp/双向自注意力机制.md
+          - 'Norm': ./nlp/Norm.md
+        - Encoder-only:
+          - '架构概述': ./nlp/Pre-training_encoder/Introduction.md
+          - 'BERT': ./nlp/Pre-training_encoder/BERT.md
+          - 'RoBERTa': ./nlp/Pre-training_encoder/RoBERTa.md
+        - Decoder-only:
+          - '架构概述': ./nlp/Pre-training_decoder/Introduction.md
+          - 'LLaMA': ./nlp/Pre-training_decoder/LLaMA.md
+        - Encoder-Decoder:
+          - '架构概述': ./nlp/Pre-training_encoder-decoder/Introduction.md
+          - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md
+        - 微调与对齐:
+          - 'FFT(全微调)': './nlp/SFT/FFT.md'
+          - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
+          - 'Prompt-based Learning': './nlp/Prompt-based_Learning.md'
+          - '解码与采样策略': './nlp/解码与采样策略.md'
+        - RLHF:
+          - 'RLHF介绍': './nlp/RLHF/RLHF介绍.md'
+          - 'PG': './nlp/RLHF/PG.md'
+          - 'PPO': './nlp/RLHF/PPO.md'
+          - 'DPO': './nlp/RLHF/DPO.md'
+          - 'GRPO': './nlp/RLHF/GRPO.md'
         - 大模型:
           - '基础知识': './nlp/基础知识.md'
           - 'MoE': './nlp/MoE.md'
           - '训练与推理': './nlp/训练与推理.md'
-          - 模型优化:
-            - '模型优化介绍': './nlp/模型优化/模型优化介绍.md'
-            - '知识蒸馏': './nlp/模型优化/知识蒸馏.md'
-          # - '大模型的评估方法': ./courses/nlp/EvaluatingLLM.md
-          - '大模型中的幻觉': './nlp/大模型中幻觉的解释.md' 
-          - 'DeepSeek': './nlp/DeepSeek.md' 
-          # - 分布式训练:
+          - '模型优化': './nlp/模型优化介绍.md'
+          - '大模型中的幻觉': './nlp/大模型中幻觉的解释.md'
+          - 'DeepSeek': './nlp/DeepSeek.md'
           - '分布式训练': './nlp/分布式训练.md'
-        - RAG: 
+        - RAG与检索:
           - 'RAG介绍': './nlp/RAG/RAG介绍.md'
           - 'RAG中的重排序': './nlp/RAG/RAG中的重排序.md'
-          - 'RAG评价指标': './nlp/RAG/RAG评价指标.md' 
-        - 智能体（Agent）:
+          - 'RAG评价指标': './nlp/RAG/RAG评价指标.md'
+        - 智能体:
           - 'Agent介绍': './nlp/Agent介绍.md'
-          - 'Agent的训练': './nlp/Agent的训练.md'
-          
-        - 搜索:
-          - '搜索介绍': './nlp/搜索系统.md'
     - 计算机视觉:
       - 'Stable Diffusion': ./cv/Stable_Diffusion.md
       - 'Vision Transformer': ./cv/Vision_Transformer.md

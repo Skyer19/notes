@@ -1,6 +1,9 @@
 ## 介绍
 
-**方法简介**：在预训练模型的全部参数上进行反向传播和更新。  
+**方法简介**：在预训练模型的全部参数上进行反向传播和更新。
+
+- 针对特定的输入-输出对做有监督训练（Supervised training for particular input-output pairs）。
+- 在模型顶部加一层新层，再针对目标任务微调（Put a new layer on top and fine-tune the model for a desired task）。
 
 **优点**：  
 

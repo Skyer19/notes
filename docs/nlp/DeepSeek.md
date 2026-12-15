@@ -1,5 +1,7 @@
 ## DeepSeekMoE(2024.1)
 
+> DeepSeekMoE 基于 [MoE](./MoE.md) 架构的专家混合思想改进而来。
+
 ### 背景
 DeepSeekMoE主要对传统MoE架构进行了优化。传统MoE可以理解为将Transformers的FFN替换为多个和FFN结构相同的专家，且每个token计算时只有Topk（一般为1或者2）个专家被激活。其优点是和同样参数量的Dense模型相比，MoE同一时间激活的参数量少，因此计算效率很高。
 

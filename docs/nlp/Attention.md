@@ -96,5 +96,5 @@ GQA（Grouped Query Attention）：多个 Q 头共享一组 K/V，比如 32 个 
 
 ### Multi-Head Latent Attention (MLA)
 
-MLA是deepseek提出的一项针对kv-cache的优化
+MLA是deepseek提出的一项针对kv-cache的优化，在 [DeepSeek](./DeepSeek.md) 中有结合 V2 架构的详细介绍。
 

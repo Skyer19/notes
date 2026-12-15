@@ -10,7 +10,7 @@ Encoder-Decoder 结合了 Encoder-only 和 Decoder-only 两者的优点，既能
     - Decoder 使用因果自注意力，生成时避免信息泄露。
     - Encoder-Decoder 交叉注意力，使 Decoder 能够有效利用 Encoder 的信息。
 
-# 代表模型
+## 代表模型
 
 - T5 (Text-to-Text Transfer Transformer)
 - BART (Bidirectional and Auto-Regressive Transformer)

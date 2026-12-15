@@ -6,23 +6,9 @@ Decoder-only 模型仅包含 Transformer 的 Decoder 组件，主要用于 生�
 - 采用 因果（Causal）自注意力机制，即每个 token 只能看到之前的 token，避免信息泄露（即 Masked Self-Attention）。
 - 训练时通常使用 自回归语言模型（Auto-regressive LM, ARLM），如 GPT 训练方式。
 
-### Masked Multi-head Self-attention
-Masked MHA is a strategy to tell the model, during training, not to look at future tokens.
-use mask matrix，每一行代表一个时间步. 
-![这是图片](../img/transformer/transformer_decoder_masked_MHA.jpg){ width="700" }
+### Masked Multi-head Self-attention / Cross Attention / Teacher forcing
 
-### Cross Attention 
-
-- Every time decoding a token, we need to know which encoded words we should look at to decode the token.交叉注意力机制关注编码器的输出,以便融入输入序列的信息. 
-- Cross attention matrix：[T target sequence length, S source sequence length], 表示在生成目标语言的每个单词时，每个源语言单词对其的贡献大小. 
-- Query comes from the current decoder layer, and  use the key, value tensors from the last encoder layer. 
-
-### Teacher forcing
-Teacher forcing指模型在预测下一个单词时会被强制使用真实的前一个单词。这可以帮助加速训练并提高模型的稳定性。
-
-- 当Teacher forcing的radio为100时，即强制在训练时始终使用真实的前一个单词
-- 当Teacher forcing的radio比较低时，是为了鼓励模型学会更加独立的生成文本。
-- Transformers使用Teacher forcing进行训练时, Teacher forcing的radio是可变的. 
+Decoder 层的这三个核心机制（Masked MHA、Cross Attention、Teacher forcing）详见 [Transformer 模型 · Decoder 部分](../Transformer模型.md)，此处不再重复。
 
 ## 代表模型
 - GPT (Generative Pre-trained Transformer)：GPT-2, GPT-3, GPT-4，ChatGPT

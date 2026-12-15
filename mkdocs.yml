@@ -120,28 +120,28 @@ nav:
         - 'pip使用': ./Linux/pip使用.md
         - 'conda使用': ./Linux/conda使用.md
   
-    - Project:
-        - 1.基础知识: 
-          - '名词解释': ./Project/基础知识/名词解释.md
-          - '基因表达数据': ./Project/基础知识/基因表达数据.md
-          - '生物信息学领域的任务': ./Project/基础知识/生物信息学领域的任务.md
-          - 'H5AD文件': ./Project/基础知识/H5AD文件格式.md
+    # - Project:
+    #     - 1.基础知识: 
+    #       - '名词解释': ./Project/基础知识/名词解释.md
+    #       - '基因表达数据': ./Project/基础知识/基因表达数据.md
+    #       - '生物信息学领域的任务': ./Project/基础知识/生物信息学领域的任务.md
+    #       - 'H5AD文件': ./Project/基础知识/H5AD文件格式.md
 
-        - 2.基因调控网络:
-          - 'GRN': ./Project/GRN/GRN.md
-          - 'GRN Code': ./Project/GRN/GRN_code.md  
-          - 'GRN Inference - Transformer': ./Project/GRN/transformer_GRN_Inference.md 
-        - 3.相关方法和模型:   
-          - 'Transformer': ./Courses/nlp/transformer.md
-          - 'Gene2Vec': ./Project/相关方法和模型/Gene2Vec.md
-          - 'scBERT': ./Project/相关方法和模型/scBERT.md
-          - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md          
-        - 4.scGPT: 
-          - 'scGPT': ./Project/scGPT/scGPT.md
-          - '单细胞多组学': ./Project/scGPT/单细胞多组学.md
-          - '单细胞RNA测序': ./Project/scGPT/单细胞RNA测序.md
-          - '根据细胞或基因表达提示生成细胞的基因表达水平': ./Project/scGPT/根据细胞或基因表达提示生成细胞的基因表达水平.md
-          - '生成式预训练模型': ./Project/scGPT/生成式预训练模型.md
+    #     - 2.基因调控网络:
+    #       - 'GRN': ./Project/GRN/GRN.md
+    #       - 'GRN Code': ./Project/GRN/GRN_code.md  
+    #       - 'GRN Inference - Transformer': ./Project/GRN/transformer_GRN_Inference.md 
+    #     - 3.相关方法和模型:   
+    #       - 'Transformer': ./Courses/nlp/transformer.md
+    #       - 'Gene2Vec': ./Project/相关方法和模型/Gene2Vec.md
+    #       - 'scBERT': ./Project/相关方法和模型/scBERT.md
+    #       - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md          
+    #     - 4.scGPT: 
+    #       - 'scGPT': ./Project/scGPT/scGPT.md
+    #       - '单细胞多组学': ./Project/scGPT/单细胞多组学.md
+    #       - '单细胞RNA测序': ./Project/scGPT/单细胞RNA测序.md
+    #       - '根据细胞或基因表达提示生成细胞的基因表达水平': ./Project/scGPT/根据细胞或基因表达提示生成细胞的基因表达水平.md
+    #       - '生成式预训练模型': ./Project/scGPT/生成式预训练模型.md
 
           # - 'Pipeline': ./Project/scGPT/scGPT_pipeline.md
           # - scGPT code Package:
@@ -197,6 +197,7 @@ nav:
 
     - 自然语言处理:
         - 语言模型的发展:
+          - '语言模型发展概述': ./nlp/语言模型发展概述.md
           # - '统计语言模型': ./nlp/统计语言模型.md
           # - 'NNLM模型': ./nlp/NNLM模型.md
           - 'Word2Vec模型': ./nlp/Word2Vec模型.md
@@ -235,18 +236,20 @@ nav:
             - 'FFT(全微调)': './nlp/SFT/FFT.md'
             - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
           - RLHF: 
-            - 'RLHF介绍': './nlp//RLHF/RLHF介绍.md'
+            - 'RLHF介绍': './nlp/RLHF/RLHF介绍.md'
             - 'PG': './nlp/RLHF/PG.md'
             - 'PPO': './nlp/RLHF/PPO.md'
             - 'DPO': './nlp/RLHF/DPO.md'          
             - 'GRPO': './nlp/RLHF/GRPO.md'   
           - 'Prompt-based Learning（基于提示的学习）': './nlp/Prompt-based_Learning.md'
         - 大模型:
+          - '基础知识': './nlp/基础知识.md'
           - 'MoE': './nlp/MoE.md'
+          - '训练与推理': './nlp/训练与推理.md'
           - 模型优化:
             - '模型优化介绍': './nlp/模型优化/模型优化介绍.md'
             - '知识蒸馏': './nlp/模型优化/知识蒸馏.md'
-          - '大模型的评估方法': ./Courses/nlp/EvaluatingLLM.md
+          # - '大模型的评估方法': ./courses/nlp/EvaluatingLLM.md
           - '大模型中的幻觉': './nlp/大模型中幻觉的解释.md' 
           - 'DeepSeek': './nlp/DeepSeek.md' 
           # - 分布式训练:

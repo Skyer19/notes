@@ -32,6 +32,11 @@ Evaluate a sequence: $P(w_1,w_2….w_n)=P(w_1)P(w_2 |w_1)P(w_3 |w_2 w_1)…P(w_n
 goal: min PPL
 
 **Perplexity(PPL)**: 
+困惑度：若有效目标 Token 数为 \( N_{\text{valid}} \)，训练损失函数定义为交叉熵均值，其指数形式即为困惑度（Perplexity, PPL）：
+
+$\bar{\mathcal{L}} = -\frac{1}{N_{\text{valid}}} \sum_{(s,t)\in\mathcal{I}} \ln p_{\theta}(y_{s,t} \mid \text{prefix}_{s,t}), \qquad \text{PPL} = \exp(\bar{\mathcal{L}})$
+
+PPL 衡量的是模型在真实语料上的预测不确定性，数值上等价于模型预测时平均面临的分支候选数。PPL 越低，说明模型对测试语料的预测越准确。
 
 $$ PPL=P(w_1, w_2, \ldots, w_n)^{-\frac{1}{n}} = \sqrt[n]{\frac{1}{\prod_{k=1}^{n} P(w_k | w_1^{k-1})}}$$
 

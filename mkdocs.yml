@@ -106,19 +106,19 @@ nav:
     #     - 'Transformer': ./Courses/nlp/transformer.md
     #     - 'Evaluating LLM': ./Courses/nlp/EvaluatingLLM.md
     - Python:
-        - 'Python基础': ./Python/Python基础.md
-        - 'Python常用指令': ./Python/Python常用指令.md
-        - 'wandb使用': ./Python/wandb使用.md
-        - 'DataFrame': ./Python/dataFrame使用.md
-        - 'Jupyter Notebook': ./Linux/Jupyter_Notebook.md
-        - 'Json': ./Python/Json.md
+        - 'Python基础': './Python/Python基础.md'
+        - 'Python常用指令': './Python/Python常用指令.md'
+        - 'wandb使用': './Python/wandb使用.md'
+        - 'DataFrame': './Python/dataFrame使用.md'
+        - 'Jupyter Notebook': './Linux/Jupyter_Notebook.md'
+        - 'Json': './Python/Json.md'
     - Linux:
-        - '终端命令': ./Linux/终端命令.md
-        - '文件(目录)操作': ./Linux/文件(目录)操作.md
-        - 'screen命令': ./Linux/screen命令.md
-        - 'tmux命令': ./Linux/tmux命令.md
-        - 'pip使用': ./Linux/pip使用.md
-        - 'conda使用': ./Linux/conda使用.md
+        - '终端命令': './Linux/终端命令.md'
+        - '文件(目录)操作': './Linux/文件(目录)操作.md'
+        - 'screen命令': './Linux/screen命令.md'
+        - 'tmux命令': './Linux/tmux命令.md'
+        - 'pip使用': './Linux/pip使用.md'
+        - 'conda使用': './Linux/conda使用.md'
   
     # - Project:
     #     - 1.基础知识: 
@@ -156,7 +156,7 @@ nav:
           #   - 'scgpt.loss': ./Project/scGPT/code/scgpt.loss.md   
           #   - 'scgpt.preprocess': ./Project/scGPT/code/scgpt.preprocess.md
           #   - 'scgpt.trainer': ./Project/scGPT/code/scgpt.trainer.md
-        - 'paperReading': ./Project/paperReading.md
+        - 'paperReading': './Project/paperReading.md'
     # - Finance:
     #     - '基本金融知识': ./Finance/1-基本金融知识.md
     #     - '金融工具': ./Finance/2-金融工具.md
@@ -171,19 +171,19 @@ nav:
     #     - 'French 1': ./French/2.md
     - 机器学习:
         - 基础知识:
-          - '分类和回归': ./MachineLeanring/Basic/分类和回归.md
-          - 'Lazy vs Eager learning': ./MachineLeanring/Basic/LazyEagerLearning.md
-          - 'Normalisation': ./MachineLeanring/Basic/Normalisation.md
-          - 'Bias-variance': ./MachineLeanring/Basic/Bias-variance.md
-          - '模型评估': ./MachineLeanring/Basic/ModelEvaluation.md
-          - '过拟合和欠拟合': ./MachineLeanring/Basic/OverfittingAndUnderfitting.md
+          - '分类和回归': './MachineLeanring/Basic/分类和回归.md'
+          - 'Lazy vs Eager learning': './MachineLeanring/Basic/LazyEagerLearning.md'
+          - 'Normalisation': './MachineLeanring/Basic/Normalisation.md'
+          - 'Bias-variance': './MachineLeanring/Basic/Bias-variance.md'
+          - '模型评估': './MachineLeanring/Basic/ModelEvaluation.md'
+          - '过拟合和欠拟合': './MachineLeanring/Basic/OverfittingAndUnderfitting.md'
         - Supervised Learning(监督学习):
-          - 'KNN': ./MachineLeanring/SupervisedLearning/KNN.md
-          - 'Decision Tree': ./MachineLeanring/SupervisedLearning/DecisionTrees.md
+          - 'KNN': './MachineLeanring/SupervisedLearning/KNN.md'
+          - 'Decision Tree': './MachineLeanring/SupervisedLearning/DecisionTrees.md'
         - Unsupervised Learning(无监督学习):
           - Clustering:
-            - 概念: ./MachineLeanring/UnSupervisedLearning/Clustering/Concept.md
-            - K-means: ./MachineLeanring/UnSupervisedLearning/Clustering/K-means.md
+            - 概念: './MachineLeanring/UnSupervisedLearning/Clustering/Concept.md'
+            - K-means: './MachineLeanring/UnSupervisedLearning/Clustering/K-means.md'
           - Probability Density Estimation:
             - 概念: 'about.md'
             - Non-parametric approaches: 'about.md'
@@ -197,37 +197,32 @@ nav:
 
     - 自然语言处理:
         - 语言模型的发展:
-          - '语言模型发展概述': ./nlp/语言模型发展概述.md
-          - '统计语言模型': ./nlp/统计语言模型.md
-          - 'NNLM模型': ./nlp/NNLM模型.md
-          - 'Word2Vec模型': ./nlp/Word2Vec模型.md
-          - 'ELMo模型': ./nlp/ELMo模型.md
+          - '语言模型发展概述': './nlp/语言模型发展概述.md'
+          - '统计语言模型': './nlp/统计语言模型.md'
+          - 'NNLM模型': './nlp/NNLM模型.md'
+          - 'Word2Vec模型': './nlp/Word2Vec模型.md'
+          - 'ELMo模型': './nlp/ELMo模型.md'
         - Tokenizer方法:
-          - '分词概述': ./nlp/分词概述.md
-          - 'WordPiece': ./nlp/WordPiece.md
-          - 'BPE': ./nlp/BPE.md
+          - '分词概述': './nlp/分词概述.md'
+          - 'WordPiece': './nlp/WordPiece.md'
+          - 'BPE': './nlp/BPE.md'
         - Transformer:
-          - 'Transformer模型': ./nlp/Transformer/Transformer模型.md
-          - '位置编码': ./nlp/Transformer/位置编码.md
-          - 'Attention': ./nlp/Transformer/Attention.md
-          - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
-          - '双向自注意力机制': ./nlp/Transformer/双向自注意力机制.md
-          - 'Norm': ./nlp/Transformer/Norm.md
+          - 'Transformer模型': './nlp/Transformer/Transformer模型.md'
+          - '位置编码': './nlp/Transformer/位置编码.md'
+          - 'Attention': './nlp/Transformer/Attention.md'
+          - 'Flash-Attention': './Project/相关方法和模型/Flash-Attention_Blocks.md'
+          - '双向自注意力机制': './nlp/Transformer/双向自注意力机制.md'
+          - 'Norm': './nlp/Transformer/Norm.md'
           - Encoder-only:
-            - '架构概述': ./nlp/Transformer/Encoder-only/Introduction.md
-            - 'BERT': ./nlp/Transformer/Encoder-only/BERT.md
-            - 'RoBERTa': ./nlp/Transformer/Encoder-only/RoBERTa.md
+            - '架构概述': './nlp/Transformer/Encoder-only/Introduction.md'
+            - 'BERT': './nlp/Transformer/Encoder-only/BERT.md'
+            - 'RoBERTa': './nlp/Transformer/Encoder-only/RoBERTa.md'
           - Decoder-only:
-            - '架构概述': ./nlp/Transformer/Decoder-only/Introduction.md
-            - 'LLaMA': ./nlp/Transformer/Decoder-only/LLaMA.md
+            - '架构概述': './nlp/Transformer/Decoder-only/Introduction.md'
+            - 'LLaMA': './nlp/Transformer/Decoder-only/LLaMA.md'
           - Encoder-Decoder:
-            - '架构概述': ./nlp/Transformer/Encoder-Decoder/Introduction.md
-            - 'BART': ./nlp/Transformer/Encoder-Decoder/BART.md
-        - 微调与对齐:
-          - 'FFT(全微调)': './nlp/SFT/FFT.md'
-          - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
-          - 'Prompt-based Learning': './nlp/Prompt-based_Learning.md'
-          - '解码与采样策略': './nlp/解码与采样策略.md'
+            - '架构概述': './nlp/Transformer/Encoder-Decoder/Introduction.md'
+            - 'BART': './nlp/Transformer/Encoder-Decoder/BART.md'
         - RLHF:
           - 'RLHF介绍': './nlp/RLHF/RLHF介绍.md'
           - 'PG': './nlp/RLHF/PG.md'
@@ -235,11 +230,20 @@ nav:
           - 'DPO': './nlp/RLHF/DPO.md'
           - 'GRPO': './nlp/RLHF/GRPO.md'
         - 大模型:
-          - '基础知识': './nlp/基础知识.md'
-          - 'MoE': './nlp/MoE.md'
-          - '训练与推理': './nlp/训练与推理.md'
-          - '模型优化': './nlp/模型优化介绍.md'
-          - '大模型中的幻觉': './nlp/大模型中幻觉的解释.md'
+          - '基础知识':
+            - '大模型基础知识': './nlp/基础知识.md'
+            - 'MoE': './nlp/MoE.md'
+            - '训练与推理': './nlp/训练与推理.md'
+            - '模型优化': './nlp/模型优化介绍.md'
+            - '大模型中的幻觉': './nlp/大模型中幻觉的解释.md'
+          - '预训练':
+            - '预训练概述': './nlp/预训练.md'
+          - '微调':
+            - '微调概述': './nlp/微调.md'
+            - 'FFT(全微调)': './nlp/SFT/FFT.md'
+            - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
+            - 'Prompt-based Learning': './nlp/Prompt-based_Learning.md'
+            - '解码与采样策略': './nlp/解码与采样策略.md'
           - 'DeepSeek': './nlp/DeepSeek.md'
           - '分布式训练': './nlp/分布式训练.md'
         - RAG与检索:
@@ -249,14 +253,14 @@ nav:
         - 智能体:
           - 'Agent介绍': './nlp/Agent介绍.md'
     - 计算机视觉与多模态:
-      - '多模态介绍': ./多模态/多模态介绍.md
-      - 'CLIP': ./多模态/CLIP.md
-      - 'Vision Transformer': ./多模态/Vision_Transformer.md
-      - 'Stable Diffusion': ./多模态/Stable_Diffusion.md
+      - '多模态介绍': './多模态/多模态介绍.md'
+      - 'CLIP': './多模态/CLIP.md'
+      - 'Vision Transformer': './多模态/Vision_Transformer.md'
+      - 'Stable Diffusion': './多模态/Stable_Diffusion.md'
     # - 算法题目:
     #   - 'LeetCode': ./Algorithm/LeetCode.md
     - 机器人:
-      - '机器人运动': ./robotics/机器人运动.md
+      - '机器人运动': './robotics/机器人运动.md'
     # - 推荐:
     #   - '推荐': ./推荐/推荐概念.md
     # - About: 'about.md'

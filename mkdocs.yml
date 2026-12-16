@@ -207,22 +207,22 @@ nav:
           - 'WordPiece': ./nlp/WordPiece.md
           - 'BPE': ./nlp/BPE.md
         - Transformer:
-          - 'Transformer模型': ./nlp/Transformer模型.md
-          - '位置编码': ./nlp/位置编码.md
-          - 'Attention': ./nlp/Attention.md
+          - 'Transformer模型': ./nlp/Transformer/Transformer模型.md
+          - '位置编码': ./nlp/Transformer/位置编码.md
+          - 'Attention': ./nlp/Transformer/Attention.md
           - 'Flash-Attention': ./Project/相关方法和模型/Flash-Attention_Blocks.md
-          - '双向自注意力机制': ./nlp/双向自注意力机制.md
-          - 'Norm': ./nlp/Norm.md
-        - Encoder-only:
-          - '架构概述': ./nlp/Pre-training_encoder/Introduction.md
-          - 'BERT': ./nlp/Pre-training_encoder/BERT.md
-          - 'RoBERTa': ./nlp/Pre-training_encoder/RoBERTa.md
-        - Decoder-only:
-          - '架构概述': ./nlp/Pre-training_decoder/Introduction.md
-          - 'LLaMA': ./nlp/Pre-training_decoder/LLaMA.md
-        - Encoder-Decoder:
-          - '架构概述': ./nlp/Pre-training_encoder-decoder/Introduction.md
-          - 'BART': ./nlp/Pre-training_encoder-decoder/BART.md
+          - '双向自注意力机制': ./nlp/Transformer/双向自注意力机制.md
+          - 'Norm': ./nlp/Transformer/Norm.md
+          - Encoder-only:
+            - '架构概述': ./nlp/Transformer/预训练/Encoder-only/Introduction.md
+            - 'BERT': ./nlp/Transformer/预训练/Encoder-only/BERT.md
+            - 'RoBERTa': ./nlp/Transformer/预训练/Encoder-only/RoBERTa.md
+          - Decoder-only:
+            - '架构概述': ./nlp/Transformer/预训练/Decoder-only/Introduction.md
+            - 'LLaMA': ./nlp/Transformer/预训练/Decoder-only/LLaMA.md
+          - Encoder-Decoder:
+            - '架构概述': ./nlp/Transformer/预训练/Encoder-Decoder/Introduction.md
+            - 'BART': ./nlp/Transformer/预训练/Encoder-Decoder/BART.md
         - 微调与对齐:
           - 'FFT(全微调)': './nlp/SFT/FFT.md'
           - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'
@@ -248,17 +248,17 @@ nav:
           - 'RAG评价指标': './nlp/RAG/RAG评价指标.md'
         - 智能体:
           - 'Agent介绍': './nlp/Agent介绍.md'
-    - 计算机视觉:
-      - 'Stable Diffusion': ./cv/Stable_Diffusion.md
-      - 'Vision Transformer': ./cv/Vision_Transformer.md
+    - 计算机视觉与多模态:
+      - '多模态介绍': ./多模态/多模态介绍.md
+      - 'CLIP': ./多模态/CLIP.md
+      - 'Vision Transformer': ./多模态/Vision_Transformer.md
+      - 'Stable Diffusion': ./多模态/Stable_Diffusion.md
     # - 算法题目:
     #   - 'LeetCode': ./Algorithm/LeetCode.md
-    - 多模态:
-      - '多模态': ./多模态/多模态介绍.md
     - 机器人:
       - '机器人运动': ./robotics/机器人运动.md
-    - 推荐:
-      - '推荐': ./推荐/推荐概念.md
+    # - 推荐:
+    #   - '推荐': ./推荐/推荐概念.md
     # - About: 'about.md'
 
 

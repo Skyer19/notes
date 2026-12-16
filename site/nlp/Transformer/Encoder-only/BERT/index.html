@@ -14,25 +14,25 @@
         <link rel="prev" href="../Introduction/">
       
       
-        <link rel="next" href="../../../../SFT/FFT/">
+        <link rel="next" href="../RoBERTa/">
       
       
         
       
       
-      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <link rel="icon" href="../../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>BART - My notes</title>
+        <title>BERT - My notes</title>
       
     
     
-      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -51,9 +51,9 @@
       
     
     
-      <link rel="stylesheet" href="../../../../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#bartdenoising-autoencoder-for-pre-training" class="md-skip">
+        <a href="#_1" class="md-skip">
           Skip to content
         </a>
       
@@ -92,7 +92,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../../../.." title="My notes" class="md-header__button md-logo" aria-label="My notes" data-md-component="logo">
+    <a href="../../../.." title="My notes" class="md-header__button md-logo" aria-label="My notes" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              BART
+              BERT
             
           </span>
         </div>
@@ -211,7 +211,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../../../.." class="md-tabs__link">
+      <a href="../../../.." class="md-tabs__link">
         
   
   
@@ -232,7 +232,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../Python/Python%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+        <a href="../../../../Python/Python%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
           
   
   
@@ -252,7 +252,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../Linux/%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4/" class="md-tabs__link">
+        <a href="../../../../Linux/%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4/" class="md-tabs__link">
           
   
   
@@ -279,7 +279,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../MachineLeanring/Basic/%E5%88%86%E7%B1%BB%E5%92%8C%E5%9B%9E%E5%BD%92/" class="md-tabs__link">
+        <a href="../../../../MachineLeanring/Basic/%E5%88%86%E7%B1%BB%E5%92%8C%E5%9B%9E%E5%BD%92/" class="md-tabs__link">
           
   
   
@@ -313,7 +313,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../../../%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%A6%82%E8%BF%B0/" class="md-tabs__link">
+        <a href="../../../%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%A6%82%E8%BF%B0/" class="md-tabs__link">
           
   
   
@@ -336,7 +336,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/%E5%A4%9A%E6%A8%A1%E6%80%81%E4%BB%8B%E7%BB%8D/" class="md-tabs__link">
+        <a href="../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/%E5%A4%9A%E6%A8%A1%E6%80%81%E4%BB%8B%E7%BB%8D/" class="md-tabs__link">
           
   
   
@@ -356,7 +356,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../robotics/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E5%8A%A8/" class="md-tabs__link">
+        <a href="../../../../robotics/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E5%8A%A8/" class="md-tabs__link">
           
   
   
@@ -390,7 +390,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../../../.." title="My notes" class="md-nav__button md-logo" aria-label="My notes" data-md-component="logo">
+    <a href="../../../.." title="My notes" class="md-nav__button md-logo" aria-label="My notes" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -408,7 +408,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../.." class="md-nav__link">
+      <a href="../../../.." class="md-nav__link">
         
   
   
@@ -487,7 +487,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Python/Python%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+      <a href="../../../../Python/Python%E5%9F%BA%E7%A1%80/" class="md-nav__link">
         
   
   
@@ -515,7 +515,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Python/Python%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4/" class="md-nav__link">
+      <a href="../../../../Python/Python%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4/" class="md-nav__link">
         
   
   
@@ -543,7 +543,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Python/wandb%E4%BD%BF%E7%94%A8/" class="md-nav__link">
+      <a href="../../../../Python/wandb%E4%BD%BF%E7%94%A8/" class="md-nav__link">
         
   
   
@@ -571,7 +571,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Python/dataFrame%E4%BD%BF%E7%94%A8/" class="md-nav__link">
+      <a href="../../../../Python/dataFrame%E4%BD%BF%E7%94%A8/" class="md-nav__link">
         
   
   
@@ -599,7 +599,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/Jupyter_Notebook/" class="md-nav__link">
+      <a href="../../../../Linux/Jupyter_Notebook/" class="md-nav__link">
         
   
   
@@ -627,7 +627,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Python/Json/" class="md-nav__link">
+      <a href="../../../../Python/Json/" class="md-nav__link">
         
   
   
@@ -714,7 +714,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4/" class="md-nav__link">
+      <a href="../../../../Linux/%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4/" class="md-nav__link">
         
   
   
@@ -742,7 +742,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/%E6%96%87%E4%BB%B6%28%E7%9B%AE%E5%BD%95%29%E6%93%8D%E4%BD%9C/" class="md-nav__link">
+      <a href="../../../../Linux/%E6%96%87%E4%BB%B6%28%E7%9B%AE%E5%BD%95%29%E6%93%8D%E4%BD%9C/" class="md-nav__link">
         
   
   
@@ -770,7 +770,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/screen%E5%91%BD%E4%BB%A4/" class="md-nav__link">
+      <a href="../../../../Linux/screen%E5%91%BD%E4%BB%A4/" class="md-nav__link">
         
   
   
@@ -798,7 +798,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/tmux%E5%91%BD%E4%BB%A4/" class="md-nav__link">
+      <a href="../../../../Linux/tmux%E5%91%BD%E4%BB%A4/" class="md-nav__link">
         
   
   
@@ -826,7 +826,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/pip%E4%BD%BF%E7%94%A8/" class="md-nav__link">
+      <a href="../../../../Linux/pip%E4%BD%BF%E7%94%A8/" class="md-nav__link">
         
   
   
@@ -854,7 +854,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Linux/conda%E4%BD%BF%E7%94%A8/" class="md-nav__link">
+      <a href="../../../../Linux/conda%E4%BD%BF%E7%94%A8/" class="md-nav__link">
         
   
   
@@ -882,7 +882,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Project/paperReading/" class="md-nav__link">
+      <a href="../../../../Project/paperReading/" class="md-nav__link">
         
   
   
@@ -1021,7 +1021,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/Basic/%E5%88%86%E7%B1%BB%E5%92%8C%E5%9B%9E%E5%BD%92/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/Basic/%E5%88%86%E7%B1%BB%E5%92%8C%E5%9B%9E%E5%BD%92/" class="md-nav__link">
         
   
   
@@ -1049,7 +1049,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/Basic/LazyEagerLearning/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/Basic/LazyEagerLearning/" class="md-nav__link">
         
   
   
@@ -1077,7 +1077,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/Basic/Normalisation/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/Basic/Normalisation/" class="md-nav__link">
         
   
   
@@ -1105,7 +1105,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/Basic/Bias-variance/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/Basic/Bias-variance/" class="md-nav__link">
         
   
   
@@ -1133,7 +1133,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/Basic/ModelEvaluation/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/Basic/ModelEvaluation/" class="md-nav__link">
         
   
   
@@ -1161,7 +1161,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/Basic/OverfittingAndUnderfitting/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/Basic/OverfittingAndUnderfitting/" class="md-nav__link">
         
   
   
@@ -1249,7 +1249,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/SupervisedLearning/KNN/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/SupervisedLearning/KNN/" class="md-nav__link">
         
   
   
@@ -1277,7 +1277,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/SupervisedLearning/DecisionTrees/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/SupervisedLearning/DecisionTrees/" class="md-nav__link">
         
   
   
@@ -1417,7 +1417,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/UnSupervisedLearning/Clustering/Concept/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/UnSupervisedLearning/Clustering/Concept/" class="md-nav__link">
         
   
   
@@ -1445,7 +1445,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/UnSupervisedLearning/Clustering/K-means/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/UnSupervisedLearning/Clustering/K-means/" class="md-nav__link">
         
   
   
@@ -1533,7 +1533,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../about/" class="md-nav__link">
+      <a href="../../../../about/" class="md-nav__link">
         
   
   
@@ -1561,7 +1561,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../about/" class="md-nav__link">
+      <a href="../../../../about/" class="md-nav__link">
         
   
   
@@ -1589,7 +1589,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../about/" class="md-nav__link">
+      <a href="../../../../about/" class="md-nav__link">
         
   
   
@@ -1617,7 +1617,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../about/" class="md-nav__link">
+      <a href="../../../../about/" class="md-nav__link">
         
   
   
@@ -1713,7 +1713,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/NeuralNetworks/LinearRegression/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/NeuralNetworks/LinearRegression/" class="md-nav__link">
         
   
   
@@ -1741,7 +1741,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/NeuralNetworks/LogisticRegression/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/NeuralNetworks/LogisticRegression/" class="md-nav__link">
         
   
   
@@ -1769,7 +1769,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/NeuralNetworks/ActivationFunction/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/NeuralNetworks/ActivationFunction/" class="md-nav__link">
         
   
   
@@ -1797,7 +1797,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../MachineLeanring/NeuralNetworks/LossFunction/" class="md-nav__link">
+      <a href="../../../../MachineLeanring/NeuralNetworks/LossFunction/" class="md-nav__link">
         
   
   
@@ -1952,7 +1952,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%A6%82%E8%BF%B0/" class="md-nav__link">
+      <a href="../../../%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%A6%82%E8%BF%B0/" class="md-nav__link">
         
   
   
@@ -1980,7 +1980,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E7%BB%9F%E8%AE%A1%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+      <a href="../../../%E7%BB%9F%E8%AE%A1%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
   
   
@@ -2008,7 +2008,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../NNLM%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+      <a href="../../../NNLM%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
   
   
@@ -2036,7 +2036,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../Word2Vec%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+      <a href="../../../Word2Vec%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
   
   
@@ -2064,7 +2064,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../ELMo%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+      <a href="../../../ELMo%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
   
   
@@ -2155,7 +2155,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E5%88%86%E8%AF%8D%E6%A6%82%E8%BF%B0/" class="md-nav__link">
+      <a href="../../../%E5%88%86%E8%AF%8D%E6%A6%82%E8%BF%B0/" class="md-nav__link">
         
   
   
@@ -2183,7 +2183,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../WordPiece/" class="md-nav__link">
+      <a href="../../../WordPiece/" class="md-nav__link">
         
   
   
@@ -2211,7 +2211,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../BPE/" class="md-nav__link">
+      <a href="../../../BPE/" class="md-nav__link">
         
   
   
@@ -2304,7 +2304,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Transformer%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+      <a href="../../Transformer%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
         
   
   
@@ -2332,7 +2332,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/" class="md-nav__link">
+      <a href="../../%E4%BD%8D%E7%BD%AE%E7%BC%96%E7%A0%81/" class="md-nav__link">
         
   
   
@@ -2360,7 +2360,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Attention/" class="md-nav__link">
+      <a href="../../Attention/" class="md-nav__link">
         
   
   
@@ -2388,7 +2388,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../Project/%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95%E5%92%8C%E6%A8%A1%E5%9E%8B/Flash-Attention_Blocks/" class="md-nav__link">
+      <a href="../../../../Project/%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95%E5%92%8C%E6%A8%A1%E5%9E%8B/Flash-Attention_Blocks/" class="md-nav__link">
         
   
   
@@ -2416,7 +2416,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../%E5%8F%8C%E5%90%91%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+      <a href="../../%E5%8F%8C%E5%90%91%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" class="md-nav__link">
         
   
   
@@ -2444,7 +2444,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Norm/" class="md-nav__link">
+      <a href="../../Norm/" class="md-nav__link">
         
   
   
@@ -2469,8 +2469,10 @@
                 
   
   
+    
   
   
+  
     
     
     
@@ -2481,11 +2483,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_7" checked>
         
           
           <label class="md-nav__link" for="__nav_5_3_7" id="__nav_5_3_7_label" tabindex="0">
@@ -2506,7 +2508,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_7_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_7_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5_3_7">
             <span class="md-nav__icon md-icon"></span>
             
@@ -2524,7 +2526,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../Encoder-only/Introduction/" class="md-nav__link">
+      <a href="../Introduction/" class="md-nav__link">
         
   
   
@@ -2549,10 +2551,35 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../../Encoder-only/BERT/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BERT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -2568,6 +2595,107 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定义
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT 的核心思想
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT 的结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT 的训练目标
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT预训练模型的应用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT 的变种
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BERT 的变种">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最新变种
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -2580,7 +2708,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../Encoder-only/RoBERTa/" class="md-nav__link">
+      <a href="../RoBERTa/" class="md-nav__link">
         
   
   
@@ -2729,8 +2857,6 @@
                 
   
   
-    
-  
   
   
     
@@ -2743,11 +2869,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_9" >
         
           
           <label class="md-nav__link" for="__nav_5_3_9" id="__nav_5_3_9_label" tabindex="0">
@@ -2768,7 +2894,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_9_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_3_9">
             <span class="md-nav__icon md-icon"></span>
             
@@ -2786,7 +2912,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../Introduction/" class="md-nav__link">
+      <a href="../../Encoder-Decoder/Introduction/" class="md-nav__link">
         
   
   
@@ -2811,37 +2937,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    BART
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../../Encoder-Decoder/BART/" class="md-nav__link">
         
   
   
@@ -2857,59 +2956,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        核心思想
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#text-infilling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        预训练任务：文本破坏（Text Infilling）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bert-gpt" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        与 BERT / GPT 的关系
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -2993,7 +3039,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../SFT/FFT/" class="md-nav__link">
+      <a href="../../../SFT/FFT/" class="md-nav__link">
         
   
   
@@ -3021,7 +3067,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../SFT/PEFT/" class="md-nav__link">
+      <a href="../../../SFT/PEFT/" class="md-nav__link">
         
   
   
@@ -3049,7 +3095,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../Prompt-based_Learning/" class="md-nav__link">
+      <a href="../../../Prompt-based_Learning/" class="md-nav__link">
         
   
   
@@ -3077,7 +3123,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E8%A7%A3%E7%A0%81%E4%B8%8E%E9%87%87%E6%A0%B7%E7%AD%96%E7%95%A5/" class="md-nav__link">
+      <a href="../../../%E8%A7%A3%E7%A0%81%E4%B8%8E%E9%87%87%E6%A0%B7%E7%AD%96%E7%95%A5/" class="md-nav__link">
         
   
   
@@ -3168,7 +3214,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RLHF/RLHF%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+      <a href="../../../RLHF/RLHF%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
         
   
   
@@ -3196,7 +3242,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RLHF/PG/" class="md-nav__link">
+      <a href="../../../RLHF/PG/" class="md-nav__link">
         
   
   
@@ -3224,7 +3270,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RLHF/PPO/" class="md-nav__link">
+      <a href="../../../RLHF/PPO/" class="md-nav__link">
         
   
   
@@ -3252,7 +3298,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RLHF/DPO/" class="md-nav__link">
+      <a href="../../../RLHF/DPO/" class="md-nav__link">
         
   
   
@@ -3280,7 +3326,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RLHF/GRPO/" class="md-nav__link">
+      <a href="../../../RLHF/GRPO/" class="md-nav__link">
         
   
   
@@ -3371,7 +3417,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/" class="md-nav__link">
+      <a href="../../../%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/" class="md-nav__link">
         
   
   
@@ -3399,7 +3445,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../MoE/" class="md-nav__link">
+      <a href="../../../MoE/" class="md-nav__link">
         
   
   
@@ -3427,7 +3473,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/" class="md-nav__link">
+      <a href="../../../%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/" class="md-nav__link">
         
   
   
@@ -3455,7 +3501,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E6%A8%A1%E5%9E%8B%E4%BC%98%E5%8C%96%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+      <a href="../../../%E6%A8%A1%E5%9E%8B%E4%BC%98%E5%8C%96%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
         
   
   
@@ -3483,7 +3529,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%AD%E5%B9%BB%E8%A7%89%E7%9A%84%E8%A7%A3%E9%87%8A/" class="md-nav__link">
+      <a href="../../../%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%AD%E5%B9%BB%E8%A7%89%E7%9A%84%E8%A7%A3%E9%87%8A/" class="md-nav__link">
         
   
   
@@ -3511,7 +3557,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../DeepSeek/" class="md-nav__link">
+      <a href="../../../DeepSeek/" class="md-nav__link">
         
   
   
@@ -3539,7 +3585,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83/" class="md-nav__link">
+      <a href="../../../%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83/" class="md-nav__link">
         
   
   
@@ -3630,7 +3676,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RAG/RAG%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+      <a href="../../../RAG/RAG%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
         
   
   
@@ -3658,7 +3704,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RAG/RAG%E4%B8%AD%E7%9A%84%E9%87%8D%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+      <a href="../../../RAG/RAG%E4%B8%AD%E7%9A%84%E9%87%8D%E6%8E%92%E5%BA%8F/" class="md-nav__link">
         
   
   
@@ -3686,7 +3732,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../RAG/RAG%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87/" class="md-nav__link">
+      <a href="../../../RAG/RAG%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87/" class="md-nav__link">
         
   
   
@@ -3777,7 +3823,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../Agent%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+      <a href="../../../Agent%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
         
   
   
@@ -3872,7 +3918,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/%E5%A4%9A%E6%A8%A1%E6%80%81%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+      <a href="../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/%E5%A4%9A%E6%A8%A1%E6%80%81%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
         
   
   
@@ -3900,7 +3946,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/CLIP/" class="md-nav__link">
+      <a href="../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/CLIP/" class="md-nav__link">
         
   
   
@@ -3928,7 +3974,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/Vision_Transformer/" class="md-nav__link">
+      <a href="../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/Vision_Transformer/" class="md-nav__link">
         
   
   
@@ -3956,7 +4002,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/Stable_Diffusion/" class="md-nav__link">
+      <a href="../../../../%E5%A4%9A%E6%A8%A1%E6%80%81/Stable_Diffusion/" class="md-nav__link">
         
   
   
@@ -4043,7 +4089,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../robotics/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E5%8A%A8/" class="md-nav__link">
+      <a href="../../../../robotics/%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E5%8A%A8/" class="md-nav__link">
         
   
   
@@ -4088,8 +4134,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -4101,7 +4145,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心思想
+        定义
       
     </span>
   </a>
@@ -4109,10 +4153,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#text-infilling" class="md-nav__link">
+  <a href="#bert" class="md-nav__link">
     <span class="md-ellipsis">
       
-        预训练任务：文本破坏（Text Infilling）
+        BERT 的核心思想
       
     </span>
   </a>
@@ -4120,13 +4164,63 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bert-gpt" class="md-nav__link">
+  <a href="#bert_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        与 BERT / GPT 的关系
+        BERT 的结构
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT 的训练目标
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT预训练模型的应用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bert_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BERT 的变种
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BERT 的变种">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最新变种
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4155,7 +4249,7 @@
   
   
     <li class="md-path__item">
-      <a href="../../../../.." class="md-path__link">
+      <a href="../../../.." class="md-path__link">
         
   <span class="md-ellipsis">
     Home
@@ -4178,7 +4272,7 @@
     
     
       <li class="md-path__item">
-        <a href="../../../../%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%A6%82%E8%BF%B0/" class="md-path__link">
+        <a href="../../../%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%A6%82%E8%BF%B0/" class="md-path__link">
           
   <span class="md-ellipsis">
     自然语言处理
@@ -4199,7 +4293,7 @@
     
     
       <li class="md-path__item">
-        <a href="../../../Transformer%E6%A8%A1%E5%9E%8B/" class="md-path__link">
+        <a href="../../Transformer%E6%A8%A1%E5%9E%8B/" class="md-path__link">
           
   <span class="md-ellipsis">
     Transformer
@@ -4220,7 +4314,7 @@
         <a href="../Introduction/" class="md-path__link">
           
   <span class="md-ellipsis">
-    Encoder-Decoder
+    Encoder-only
   </span>
 
         </a>
@@ -4239,49 +4333,151 @@
 
 
 
-<h1 id="bartdenoising-autoencoder-for-pre-training">BART（Denoising Autoencoder for Pre-training）</h1>
-<p>BART 是 Encoder-Decoder 架构的预训练模型（Lewis et al., 2020），属于 <a href="../../../Transformer%E6%A8%A1%E5%9E%8B/">Transformer 结构应用</a> 中的 Encoder-Decoder 分支（概述见 <a href="../Introduction/">Introduction</a>）。它用任意文本破坏方式预训练一个 seq2seq 模型，兼顾理解与生成任务。</p>
-<h2 id="_1">核心思想</h2>
-<p>BART = 双向 Encoder（如 BERT）+ 自回归 Decoder（如 GPT）。训练时先用噪声函数破坏输入文本，再让模型重建原始文本：</p>
+  <h1>BERT</h1>
+
+<h2 id="_1">定义</h2>
+<p>BERT 是 Google 在 2018 年提出的一种基于 Transformer 的预训练语言模型，它能够学习双向的上下文表示，并在 NLP 任务上取得了革命性的突破。</p>
+<h2 id="bert">BERT 的核心思想</h2>
 <ul>
-<li><strong>Encoder</strong>：对损坏后的文本做双向编码，充分理解上下文；</li>
-<li><strong>Decoder</strong>：自回归地生成原始文本，逐步还原。</li>
+<li><strong>双向性（Bidirectional）</strong>：相比传统单向语言模型（如 GPT），BERT 通过 Transformer 机制同时关注文本的左侧和右侧信息，从而更好地理解句子结构。</li>
+<li><strong>掩码语言模型（Masked Language Model, MLM）</strong>：BERT 在训练时会随机遮盖（mask）部分单词，并要求模型预测被遮盖的单词，从而学习更强的上下文表示。</li>
+<li><strong>下一句预测（Next Sentence Prediction, NSP）</strong>：BERT 通过训练模型判断两个句子是否相邻，以增强对文本间关系的理解。</li>
 </ul>
-<h2 id="text-infilling">预训练任务：文本破坏（Text Infilling）</h2>
-<p>在多种破坏方式中，BART 采用 <strong>Text Infilling</strong> 为主：随机抽取若干连续 token 片段，用单个 <code>[MASK]</code> 替换（片段长度为 0 时相当于插入一个 mask）。相比 BERT 逐个 token 掩码，它能学习连续片段的重建，更适合生成任务。</p>
-<p>其他可选破坏方式包括：token 打乱、句子重排、句子旋转、文档旋转等。</p>
-<h2 id="bert-gpt">与 BERT / GPT 的关系</h2>
+<h2 id="bert_1">BERT 的结构</h2>
+<p>BERT 输入包含三个部分：</p>
+<ul>
+<li><strong>Token Embeddings</strong>：将文本中的每个单词转换为固定维度的向量。</li>
+</ul>
+<pre>
+输入句子："I love NLP"
+Token → ["[CLS]", "I", "love", "N", "##LP", "[SEP]"]
+每个 token 都会被映射成一个 768 维（BERT base）的向量
+</pre>
+<hr />
+<ul>
+<li><strong>Segment Embeddings</strong>：用于区分不同的句子。</li>
+</ul>
+<pre>
+输入句子对：["I love NLP", "It is amazing"]
+Token → ["[CLS]", "I", "love", "N", "##LP", "[SEP]", "It", "is", "amazing", "[SEP]"]
+Segment → [0,      0,   0,     0,   0,       0,       1,    1,   1,        1]
+</pre>
+<hr />
+<ul>
+<li><strong>Position Embeddings</strong>：为每个 token 加入位置信息，使 Transformer 了解单词的顺序。<ul>
+<li>把位置也看作一种词，用一个 可训练的嵌入矩阵 来表示每个位置</li>
+</ul>
+</li>
+</ul>
+<pre>
+Token → ["[CLS]", "I", "love", "N", "##LP", "[SEP]"]
+位置 →   [   0   ,  1 ,   2  ,  3 ,   4  ,    5   ]
+每个位置都有一个对应向量，向量是模型训练中学习到的
+</pre>
+<hr />
+<p>BERT 通过多个 Transformer 层来计算这些嵌入，并利用多头注意力机制（Multi-Head Attention）来捕捉复杂的语义信息。</p>
+<pre>
+[Input Text] → [Tokenizer] → [Embedding Layer] → [N x Transformer Encoder Layer] → [Output]
+
+       ↓                    ↓                         ↓                          ↓
+["我", "喜欢", "自然语言"] → [CLS] 我 喜 欢 自 然 ... [SEP] → 多层编码 → 输出每个 token 的语义表示
+</pre>
+
+<h2 id="bert_2">BERT 的训练目标</h2>
+<p>Masked Language Model（MLM）</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">L_{MLM} = - \sum_{i \in M} \log P(w_i | C)</div>
+<script type="math/tex; mode=display">L_{MLM} = - \sum_{i \in M} \log P(w_i | C)</script>
+</div>
+<p>其中，<span class="arithmatex"><span class="MathJax_Preview"> M </span><script type="math/tex"> M </script></span> 是被遮盖的单词集合，<span class="arithmatex"><span class="MathJax_Preview"> C </span><script type="math/tex"> C </script></span> 代表上下文。</p>
+<p>Hide k% of the input words behind a mask, train the model to predict them.训练数据中大约15%的单词会被随机掩盖:</p>
+<ul>
+<li>80%保持[MASK]:为了让模型学习在存在掩码时预测原词;</li>
+<li>10%替换为随机词:训练模型以在输入中处理噪音,即使替换的词不是正确的词,模型也要学会从上下文中找线索.学习构建所有词汇的良好表示,避免模型过度专注于只处理[MASK]标记,而忽略了对非掩码词的表示学习;</li>
+<li>10%替换为原词: 防止模型过分依赖于[MASK]标记.如果模型仅在看到[MASK]标记时尝试预测词汇,可能倾向于怀疑所有非[MASK]词汇的正确性,从而降低模型对真实,未经掩码的输入数据的处理能力,通过偶尔让模型在知道正确答案的情况下进行预测,可以鼓励模型学习如何更好地利用上下文信息.</li>
+</ul>
+<p>Next Sentence Prediction（NSP）</p>
+<p>Given two sentences, predict whether they appeared in the original order in the source text. 这个任务旨在帮助模型理解两个句⼦之间的关系，这在许多下游任务（如问答和⾃然语⾔推理）中⾮常重要。</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">L_{NSP} = - [y \log P(A | B) + (1 - y) \log (1 - P(A | B))]</div>
+<script type="math/tex; mode=display">L_{NSP} = - [y \log P(A | B) + (1 - y) \log (1 - P(A | B))]</script>
+</div>
+<p>其中，<span class="arithmatex"><span class="MathJax_Preview"> y </span><script type="math/tex"> y </script></span> 是标签，表示两个句子是否相邻。</p>
+<h2 id="bert_3">BERT预训练模型的应用</h2>
+<p>①Freeze BERT, use it to calculate representation vectors, then train another model use these vectors as input.</p>
+<p>②Put a minimal neural architecture on top of BERT, train the whole thing end-to-end (called fine-tuning).</p>
+<ul>
+<li>Sentence classification: add a special token in the input that represents the whole sentence, add a classify layer on the BERT. </li>
+<li>Token labeling: Putting a classification layer on top of token vectors. </li>
+<li>Sentence pair classification: Giving multiple sentences as input. </li>
+<li>Question answering: Labeling the tokens in the candidate answer span. </li>
+</ul>
+<h2 id="bert_4">BERT 的变种</h2>
 <table>
 <thead>
 <tr>
-<th>模型</th>
-<th>架构</th>
-<th>预训练目标</th>
-<th>擅长任务</th>
+<th>方向</th>
+<th>代表模型</th>
+<th>改进点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>BERT</td>
-<td>Encoder-only</td>
-<td>MLM（掩码语言模型）</td>
-<td>理解类（分类、NER）</td>
+<td>轻量化/高效训练</td>
+<td>DistilBERT, TinyBERT, MobileBERT, ALBERT</td>
+<td>模型压缩、参数共享、蒸馏</td>
 </tr>
 <tr>
-<td>GPT</td>
-<td>Decoder-only</td>
-<td>自回归语言模型</td>
-<td>生成类</td>
+<td>预训练优化</td>
+<td>RoBERTa, ELECTRA, SpanBERT</td>
+<td>去掉 NSP、更好 Masking、更强目标</td>
 </tr>
 <tr>
-<td>BART</td>
-<td>Encoder-Decoder</td>
-<td>去噪自编码（重建）</td>
-<td>理解 + 生成（摘要、翻译、问答）</td>
+<td>结构增强</td>
+<td>DeBERTa, ERNIE, Funnel Transformer</td>
+<td>改进 attention、引入知识、金字塔结构</td>
+</tr>
+<tr>
+<td>跨语言 / 多语种</td>
+<td>mBERT, XLM, XLM-R</td>
+<td>多语种训练、更强跨语言迁移</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>VisualBERT, UNITER, LXMERT</td>
+<td>文本 + 图像 输入</td>
+</tr>
+<tr>
+<td>长文本处理</td>
+<td>Longformer, BigBird, Transformer-XL</td>
+<td>处理 &gt;512 token 的上下文</td>
+</tr>
+<tr>
+<td>领域定制</td>
+<td>BioBERT, SciBERT, ClinicalBERT</td>
+<td>医学、科学、法律等专业语料训练</td>
 </tr>
 </tbody>
 </table>
-<p>BART 结合了 BERT 的双向理解和 GPT 的生成能力，在文本摘要、机器翻译等生成任务上表现突出。</p>
+<h3 id="_2">最新变种</h3>
+<p>DeBERTa</p>
+<p>🔸 <strong>（1）解耦注意力（Disentangled Attention）</strong><br />
+- <strong>BERT</strong>：词语的表示 = 词向量 + 位置编码，一起送入 Attention。<br />
+- <strong>DeBERTa</strong>：将“词语语义”和“位置”分开建模，分别计算注意力影响：<br />
+  - Content-to-Content<br />
+  - Content-to-Position<br />
+  - Position-to-Content<br />
+- ⬆️ 结果：模型能更精准地理解句法结构和语义。</p>
+<hr />
+<p>🔸 <strong>（2）相对位置编码（Relative Positional Bias）</strong><br />
+- <strong>BERT</strong> 使用的是绝对位置索引，如 token 在第几位。<br />
+- <strong>DeBERTa</strong> 改用类似 Transformer-XL 的“相对距离偏移”：<br />
+  - 更适合捕捉句子中词之间的相对语法/逻辑关系。<br />
+  - 表现出更强的泛化性。</p>
+<hr />
+<p>🔸 <strong>（3）增强型 Masked LM（DeBERTa V3 新加）</strong><br />
+- 类似于 ELECTRA 的思想：在训练时引入 decoder 判断预测质量。<br />
+- 提高了表示学习能力，尤其是 fine-tune 效果更强。</p>
 
 
 
@@ -4335,10 +4531,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.path", "content.code.copy", "content.code.annotate", "content.code.select"], "search": "../../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.path", "content.code.copy", "content.code.annotate", "content.code.select"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       

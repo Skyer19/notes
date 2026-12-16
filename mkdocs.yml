@@ -214,15 +214,15 @@ nav:
           - '双向自注意力机制': ./nlp/Transformer/双向自注意力机制.md
           - 'Norm': ./nlp/Transformer/Norm.md
           - Encoder-only:
-            - '架构概述': ./nlp/Transformer/预训练/Encoder-only/Introduction.md
-            - 'BERT': ./nlp/Transformer/预训练/Encoder-only/BERT.md
-            - 'RoBERTa': ./nlp/Transformer/预训练/Encoder-only/RoBERTa.md
+            - '架构概述': ./nlp/Transformer/Encoder-only/Introduction.md
+            - 'BERT': ./nlp/Transformer/Encoder-only/BERT.md
+            - 'RoBERTa': ./nlp/Transformer/Encoder-only/RoBERTa.md
           - Decoder-only:
-            - '架构概述': ./nlp/Transformer/预训练/Decoder-only/Introduction.md
-            - 'LLaMA': ./nlp/Transformer/预训练/Decoder-only/LLaMA.md
+            - '架构概述': ./nlp/Transformer/Decoder-only/Introduction.md
+            - 'LLaMA': ./nlp/Transformer/Decoder-only/LLaMA.md
           - Encoder-Decoder:
-            - '架构概述': ./nlp/Transformer/预训练/Encoder-Decoder/Introduction.md
-            - 'BART': ./nlp/Transformer/预训练/Encoder-Decoder/BART.md
+            - '架构概述': ./nlp/Transformer/Encoder-Decoder/Introduction.md
+            - 'BART': ./nlp/Transformer/Encoder-Decoder/BART.md
         - 微调与对齐:
           - 'FFT(全微调)': './nlp/SFT/FFT.md'
           - 'PEFT(参数微调)': './nlp/SFT/PEFT.md'

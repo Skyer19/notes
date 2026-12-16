@@ -1,6 +1,6 @@
 # BART（Denoising Autoencoder for Pre-training）
 
-BART 是 Encoder-Decoder 架构的预训练模型（Lewis et al., 2020），属于 [Transformer 结构应用](../../Transformer模型.md) 中的 Encoder-Decoder 分支（概述见 [Introduction](./Introduction.md)）。它用任意文本破坏方式预训练一个 seq2seq 模型，兼顾理解与生成任务。
+BART 是 Encoder-Decoder 架构的预训练模型（Lewis et al., 2020），属于 [Transformer 结构应用](../Transformer模型.md) 中的 Encoder-Decoder 分支（概述见 [Introduction](./Introduction.md)）。它用任意文本破坏方式预训练一个 seq2seq 模型，兼顾理解与生成任务。
 
 ## 核心思想
 

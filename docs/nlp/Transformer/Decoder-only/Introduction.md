@@ -8,7 +8,7 @@ Decoder-only 模型仅包含 Transformer 的 Decoder 组件，主要用于 生�
 
 ### Masked Multi-head Self-attention / Cross Attention / Teacher forcing
 
-Decoder 层的这三个核心机制（Masked MHA、Cross Attention、Teacher forcing）详见 [Transformer 模型 · Decoder 部分](../../Transformer模型.md)，此处不再重复。
+Decoder 层的这三个核心机制（Masked MHA、Cross Attention、Teacher forcing）详见 [Transformer 模型 · Decoder 部分](../Transformer模型.md)，此处不再重复。
 
 ## 代表模型
 - GPT (Generative Pre-trained Transformer)：GPT-2, GPT-3, GPT-4，ChatGPT

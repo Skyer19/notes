@@ -1,14 +1,20 @@
 (function () {
   'use strict';
 
+  // 本地标注缓存：按归一化后的页面路径保存，刷新或重新打开页面时用于恢复高亮/划线。
   var STORAGE_KEY = 'mkdocs-text-annotations:v1';
+  // GitHub PAT 只保存在当前浏览器，不写入仓库或站点代码。
   var TOKEN_KEY = 'mkdocs-annotations:github-token:v1';
+  // 待同步队列、GitHub 文件 sha、按页面统计都保存在这里。
   var SYNC_STATE_KEY = 'mkdocs-annotations:sync-state:v1';
+  // 标注数据写在独立私有仓库，避免公开笔记仓库暴露个人标注。
   var GITHUB_OWNER = 'Skyer19';
   var GITHUB_REPO = 'notes-annotations';
   var GITHUB_BRANCH = 'main';
   var GITHUB_FILE = 'annotations.json';
+  // 线上 GitHub Pages 地址带 /notes 前缀；归一化后本地和线上可对应同一篇笔记。
   var SITE_PATH_PREFIX = '/notes';
+  // 上传频率：待同步变更达到 5 条立即提交；否则从第一条待同步起最多等待 10 分钟。
   var SYNC_BATCH_SIZE = 5;
   var SYNC_MAX_DELAY_MS = 10 * 60 * 1000;
   var CONTEXT_LENGTH = 40;
@@ -30,6 +36,8 @@
   var subscribed = false;
   var subscribeAttempts = 0;
   var lastRemoteLoadKey = null;
+  // 关闭页面时只发一次快速提交，避免 visibilitychange 和 beforeunload 重复触发。
+  var unloadFlushSent = false;
 
   function parseStore(raw) {
     try {
@@ -417,6 +425,7 @@
     return String(page || '').replace(/^\//, '');
   }
 
+  // 面板明细统计：修改次数 = 已提交 + 待同步；被抵消的操作不计入修改次数，只保留在明细里。
   function collectModifiedPages() {
     var state = getSyncState();
     var seen = {};
@@ -470,6 +479,7 @@
     return findItemIndex(items, id) !== -1;
   }
 
+  // 新增标注进入待同步队列；page 字段用于按页面分组提交。
   function queueCreate(item) {
     if (!isConnected()) return;
     var state = getSyncState();
@@ -491,6 +501,7 @@
     scheduleFlush();
   }
 
+  // 删除标注：若原标注尚未上传（pending 中是 create），直接抵消，不产生 GitHub 提交。
   function queueDelete(ids) {
     if (!isConnected() || !ids.length) return;
     var state = getSyncState();
@@ -539,6 +550,56 @@
     return result;
   }
 
+  // 判断一个待同步操作是否已经体现在远端数据里，用于清理 keepalive 提交留下的 pending。
+  function isPendingApplied(op, remoteItems) {
+    if (!op) return false;
+    var items = Array.isArray(remoteItems) ? remoteItems : [];
+    if (op.op === 'delete') return findItemIndex(items, op.id) === -1;
+    if (!op.item) return false;
+    var index = findItemIndex(items, op.item.id);
+    if (index === -1) return false;
+    return JSON.stringify(items[index]) === JSON.stringify(op.item);
+  }
+
+  // 关闭页面时不再先 GET 再 PUT，而是用本地缓存的 sha 直接构造完整 JSON 做一次 PUT。
+  function buildRemoteDataFromState(state) {
+    var pages = {};
+
+    Object.keys((state && state.remote) || {}).forEach(function (page) {
+      pages[page] = (state.remote[page] || []).map(cloneItem);
+    });
+
+    Object.keys(readStore()).forEach(function (page) {
+      if (!pages[page]) pages[page] = [];
+      getItemsForPage(page).forEach(function (item) {
+        if (findItemIndex(pages[page], item.id) === -1) pages[page].push(cloneItem(item));
+      });
+    });
+
+    Object.keys((state && state.pending) || {}).forEach(function (id) {
+      var op = state.pending[id] || {};
+      var targetPage = op.page || pageKey();
+      var one = {};
+      one[id] = op;
+      if (!pages[targetPage]) pages[targetPage] = [];
+      pages[targetPage] = applyPendingToItems(pages[targetPage], one);
+    });
+
+    return { version: 1, pages: pages };
+  }
+
+  // 页面隐藏/关闭时的快速提交：使用 keepalive 直接 PUT，成功后下次加载再清理 pending。
+  function flushOnExit() {
+    if (unloadFlushSent || !isConnected()) return;
+    var state = getSyncState();
+    if (!pendingCount(state)) return;
+    unloadFlushSent = true;
+
+    putRemoteFile(buildRemoteDataFromState(state), state.sha, true).catch(function (error) {
+      console.warn('[annotations] Exit flush failed; changes stay pending:', error);
+    });
+  }
+
   function utf8ToBase64(text) {
     var bytes = new TextEncoder().encode(text);
     var binary = '';
@@ -565,11 +626,15 @@
     };
     if (options.body) headers['Content-Type'] = 'application/json';
 
-    return fetch('https://api.github.com' + path, {
+    var init = {
       method: options.method || 'GET',
       headers: headers,
       body: options.body ? JSON.stringify(options.body) : undefined
-    }).then(function (response) {
+    };
+    // 页面关闭时带上 keepalive，让浏览器尽量把这次 PUT 发完。
+    if (options.keepalive) init.keepalive = true;
+
+    return fetch('https://api.github.com' + path, init).then(function (response) {
       if (options.allow404 && response.status === 404) return null;
       if (!response.ok) {
         return response.json().catch(function () { return {}; }).then(function (data) {
@@ -610,14 +675,14 @@
     return { data: parsed, sha: response.sha || null };
   }
 
-  function putRemoteFile(data, sha) {
+  function putRemoteFile(data, sha, keepalive) {
     var body = {
       message: 'chore: update note annotations',
       content: utf8ToBase64(JSON.stringify(data, null, 2)),
       branch: GITHUB_BRANCH
     };
     if (sha) body.sha = sha;
-    return apiFetch(remoteApiPath(), { method: 'PUT', body: body });
+    return apiFetch(remoteApiPath(), { method: 'PUT', body: body, keepalive: keepalive });
   }
 
   function ensureSyncButton() {
@@ -803,6 +868,7 @@
     loadFromGitHub(true);
   }
 
+  // 上传触发：达到 5 条立即提交；否则按第一条待同步时间计算 10 分钟倒计时。
   function scheduleFlush() {
     if (!isConnected()) return;
     var state = getSyncState();
@@ -820,6 +886,7 @@
     flushTimer = window.setTimeout(function () { flushNow(); }, delay);
   }
 
+  // 一次提交会把所有页面的待同步变更合并写入 annotations.json，减少 GitHub commit 数量。
   function flushNow(retryOnConflict) {
     if (isFlushing || !isConnected()) return Promise.resolve(false);
 
@@ -908,6 +975,19 @@
       var remoteItems = parsed.data.pages && Array.isArray(parsed.data.pages[key]) ? parsed.data.pages[key] : [];
       var state = getSyncState();
       var pending = state.pending || {};
+
+      // 上次关闭页面时可能已用 keepalive 提交过；远端已有结果就清理对应 pending，避免重复提交。
+      Object.keys(pending).forEach(function (id) {
+        var op = pending[id] || {};
+        var targetPage = op.page || key;
+        var targetItems = parsed.data.pages && Array.isArray(parsed.data.pages[targetPage]) ? parsed.data.pages[targetPage] : [];
+        if (isPendingApplied(op, targetItems)) {
+          delete pending[id];
+          state.stats.committed += 1;
+          bumpPageStatIn(state, targetPage, 'committed', 1);
+        }
+      });
+
       var pagePending = {};
 
       Object.keys(pending).forEach(function (id) {
@@ -952,6 +1032,7 @@
     });
   }
 
+  // 改样式按“删除旧标注 + 新增新标注”处理，因此会计入 2 条待同步变更。
   function applyStyle(state, style) {
     if (!state || !state.root || !state.range) return;
 
@@ -1130,12 +1211,13 @@
         (!syncButton || !syncButton.contains(event.target))
       ) hideHistoryPanel();
     });
+    // 页面切到后台或关闭时只发一次 keepalive PUT，避免两阶段请求被浏览器中断。
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') flushNow();
+      if (document.visibilityState === 'hidden') flushOnExit();
     });
     window.addEventListener('scroll', hideToolbar, true);
     window.addEventListener('resize', hideToolbar);
-    window.addEventListener('beforeunload', function () { flushNow(); });
+    window.addEventListener('beforeunload', flushOnExit);
   }
 
   function trySubscribe() {

@@ -91,3 +91,90 @@ mark.note-underline {
   color: #c62828;
   border-color: #c62828;
 }
+
+.annotation-history-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 60px;
+  z-index: 10002;
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.22);
+  font-size: 0.78rem;
+}
+
+.annotation-history-panel[hidden] {
+  display: none;
+}
+
+.annotation-history-header,
+.annotation-history-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.annotation-history-header {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.annotation-history-footer {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.annotation-history-header button,
+.annotation-history-footer button {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font: inherit;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.annotation-history-header button:hover,
+.annotation-history-footer button:hover {
+  background: var(--md-default-fg-color--lightest);
+}
+
+.annotation-history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.annotation-history-table th,
+.annotation-history-table td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  vertical-align: top;
+}
+
+.annotation-history-table th {
+  font-weight: 700;
+}
+
+.annotation-history-table td:first-child {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.annotation-history-table td:nth-child(2) {
+  width: 84px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.annotation-history-empty {
+  color: var(--md-default-fg-color--lighter);
+  text-align: center;
+}

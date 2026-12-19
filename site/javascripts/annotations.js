@@ -23,6 +23,7 @@
   var toolbarState = null;
   var selectionTimer = null;
   var syncButton = null;
+  var historyPanel = null;
   var flushTimer = null;
   var isFlushing = false;
   var eventsBound = false;
@@ -353,6 +354,7 @@
       version: 1,
       pending: raw.pending && typeof raw.pending === 'object' && !Array.isArray(raw.pending) ? raw.pending : {},
       remote: raw.remote && typeof raw.remote === 'object' && !Array.isArray(raw.remote) ? raw.remote : {},
+      pages: raw.pages && typeof raw.pages === 'object' && !Array.isArray(raw.pages) ? raw.pages : {},
       sha: raw.sha || null,
       firstPendingAt: raw.firstPendingAt || null,
       lastSyncAt: raw.lastSyncAt || null,
@@ -385,6 +387,83 @@
     return Object.keys((state && state.pending) || {}).length;
   }
 
+  function ensurePageStatsIn(state, page) {
+    if (!state.pages) state.pages = {};
+    if (!state.pages[page]) {
+      state.pages[page] = {
+        added: 0,
+        deleted: 0,
+        cancelled: 0,
+        committed: 0,
+        updatedAt: null
+      };
+    }
+    return state.pages[page];
+  }
+
+  function bumpPageStatIn(state, page, field, amount) {
+    var stats = ensurePageStatsIn(state, page);
+    stats[field] = (stats[field] || 0) + (amount || 1);
+    stats.updatedAt = new Date().toISOString();
+  }
+
+  function getItemsForPage(page) {
+    var items = readStore()[page];
+    return Array.isArray(items) ? items : [];
+  }
+
+  function displayPage(page) {
+    if (page === '/') return '首页';
+    return String(page || '').replace(/^\//, '');
+  }
+
+  function collectModifiedPages() {
+    var state = getSyncState();
+    var seen = {};
+
+    Object.keys(state.pages || {}).forEach(function (page) { seen[page] = true; });
+    Object.keys(state.remote || {}).forEach(function (page) { seen[page] = true; });
+    Object.keys(readStore()).forEach(function (page) { seen[page] = true; });
+    Object.keys(state.pending || {}).forEach(function (id) {
+      var op = state.pending[id] || {};
+      seen[op.page || pageKey()] = true;
+    });
+
+    var rows = [];
+    Object.keys(seen).forEach(function (page) {
+      var stats = (state.pages && state.pages[page]) || {};
+      var pendingForPage = 0;
+
+      Object.keys(state.pending || {}).forEach(function (id) {
+        var op = state.pending[id] || {};
+        if ((op.page || pageKey()) === page) pendingForPage += 1;
+      });
+
+      var remoteItems = state.remote && Array.isArray(state.remote[page]) ? state.remote[page] : [];
+      var itemCount = remoteItems.length || getItemsForPage(page).length;
+      var modifications = (stats.committed || 0) + pendingForPage;
+
+      if (!modifications && !itemCount && !(stats.cancelled || 0)) return;
+
+      rows.push({
+        page: page,
+        modifications: modifications,
+        pending: pendingForPage,
+        added: stats.added || 0,
+        deleted: stats.deleted || 0,
+        cancelled: stats.cancelled || 0,
+        committed: stats.committed || 0,
+        itemCount: itemCount
+      });
+    });
+
+    rows.sort(function (a, b) {
+      return (b.modifications - a.modifications) || a.page.localeCompare(b.page);
+    });
+
+    return rows;
+  }
+
   function remoteHasId(id) {
     var state = getSyncState();
     var items = (state.remote && state.remote[pageKey()]) || [];
@@ -394,13 +473,18 @@
   function queueCreate(item) {
     if (!isConnected()) return;
     var state = getSyncState();
+    var key = pageKey();
     var existing = state.pending[item.id];
     state.pending[item.id] = {
       op: existing && existing.op === 'create' ? 'create' : (remoteHasId(item.id) ? 'update' : 'create'),
+      page: key,
       item: cloneItem(item),
       updatedAt: item.updatedAt || item.createdAt || new Date().toISOString()
     };
-    if (!existing) state.stats.added += 1;
+    if (!existing) {
+      state.stats.added += 1;
+      bumpPageStatIn(state, key, 'added', 1);
+    }
     touchSyncState(state);
     setSyncState(state);
     updateSyncStatus();
@@ -410,6 +494,7 @@
   function queueDelete(ids) {
     if (!isConnected() || !ids.length) return;
     var state = getSyncState();
+    var key = pageKey();
     var now = new Date().toISOString();
 
     ids.forEach(function (id) {
@@ -417,13 +502,16 @@
       if (existing && existing.op === 'create') {
         delete state.pending[id];
         state.stats.cancelled += 1;
+        bumpPageStatIn(state, key, 'cancelled', 1);
       } else {
         state.pending[id] = {
           op: 'delete',
+          page: key,
           id: id,
           updatedAt: now
         };
         state.stats.deleted += 1;
+        bumpPageStatIn(state, key, 'deleted', 1);
       }
     });
 
@@ -539,14 +627,11 @@
     syncButton.type = 'button';
     syncButton.className = 'annotation-sync-status';
     syncButton.addEventListener('click', function () {
-      if (!isConnected()) {
-        connectGitHub();
+      if (historyPanel && !historyPanel.hidden) {
+        hideHistoryPanel();
         return;
       }
-
-      var state = getSyncState();
-      if (pendingCount(state)) flushNow();
-      else loadFromGitHub(true);
+      showHistoryPanel();
     });
 
     document.body.appendChild(syncButton);
@@ -567,6 +652,8 @@
 
     button.classList.toggle('is-error', !!state.error);
 
+    if (historyPanel && !historyPanel.hidden) renderHistoryPanel();
+
     if (overrideText) {
       button.textContent = overrideText;
       return;
@@ -581,6 +668,125 @@
     if (count) button.textContent = '待同步 ' + count;
     else if (state.error) button.textContent = '同步失败，点击重试';
     else button.textContent = '已同步';
+  }
+
+  function createPanelButton(action, text, className) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('data-action', action);
+    button.textContent = text;
+    if (className) button.className = className;
+    return button;
+  }
+
+  function ensureHistoryPanel() {
+    if (historyPanel) return historyPanel;
+
+    historyPanel = document.createElement('div');
+    historyPanel.className = 'annotation-history-panel';
+    historyPanel.hidden = true;
+
+    var header = document.createElement('div');
+    header.className = 'annotation-history-header';
+    var title = document.createElement('strong');
+    title.textContent = '标注修改记录';
+    header.appendChild(title);
+    header.appendChild(createPanelButton('close', '关闭', 'annotation-history-close'));
+
+    var table = document.createElement('table');
+    table.className = 'annotation-history-table';
+    var thead = document.createElement('thead');
+    var headRow = document.createElement('tr');
+    ['页面', '修改次数'].forEach(function (text) {
+      var th = document.createElement('th');
+      th.textContent = text;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    var tbody = document.createElement('tbody');
+    tbody.className = 'annotation-history-body';
+    table.appendChild(thead);
+    table.appendChild(tbody);
+
+    var footer = document.createElement('div');
+    footer.className = 'annotation-history-footer';
+    footer.appendChild(createPanelButton('sync', '立即同步', 'annotation-history-sync'));
+
+    historyPanel.appendChild(header);
+    historyPanel.appendChild(table);
+    historyPanel.appendChild(footer);
+
+    historyPanel.addEventListener('click', function (event) {
+      var target = event.target && event.target.closest ? event.target : null;
+      var button = target ? target.closest('button[data-action]') : null;
+      if (!button) return;
+
+      var action = button.getAttribute('data-action');
+      if (action === 'close') hideHistoryPanel();
+      if (action === 'sync') {
+        if (!isConnected()) connectGitHub();
+        else if (pendingCount(getSyncState())) flushNow();
+        else loadFromGitHub(true);
+      }
+    });
+
+    document.body.appendChild(historyPanel);
+    return historyPanel;
+  }
+
+  function renderHistoryPanel() {
+    var panel = ensureHistoryPanel();
+    var state = getSyncState();
+    var syncButtonInPanel = panel.querySelector('button[data-action="sync"]');
+
+    if (!isConnected()) syncButtonInPanel.textContent = '连接 GitHub';
+    else syncButtonInPanel.textContent = pendingCount(state) ? '立即同步' : '重新拉取';
+
+    var tbody = panel.querySelector('.annotation-history-body');
+    while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+
+    var rows = collectModifiedPages();
+    if (!rows.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 2;
+      td.className = 'annotation-history-empty';
+      td.textContent = '暂无修改记录';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      var pageCell = document.createElement('td');
+      pageCell.textContent = displayPage(row.page);
+      pageCell.title = row.page;
+
+      var countCell = document.createElement('td');
+      countCell.textContent = String(row.modifications);
+      countCell.title =
+        '新增 ' + row.added +
+        ' / 删除 ' + row.deleted +
+        ' / 抵消 ' + row.cancelled +
+        ' / 已提交 ' + row.committed +
+        ' / 待同步 ' + row.pending +
+        ' / 标注 ' + row.itemCount;
+
+      tr.appendChild(pageCell);
+      tr.appendChild(countCell);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function showHistoryPanel() {
+    var panel = ensureHistoryPanel();
+    renderHistoryPanel();
+    panel.hidden = false;
+  }
+
+  function hideHistoryPanel() {
+    if (historyPanel) historyPanel.hidden = true;
   }
 
   function connectGitHub() {
@@ -627,28 +833,45 @@
       flushTimer = null;
     }
 
+    var groups = {};
+    ids.forEach(function (id) {
+      var op = pending[id] || {};
+      var targetPage = op.page || pageKey();
+      if (!groups[targetPage]) groups[targetPage] = {};
+      groups[targetPage][id] = op;
+    });
+
     isFlushing = true;
     updateSyncStatus('同步中...');
 
     return fetchRemoteFile().then(function (response) {
       var parsed = parseRemoteResponse(response);
       var pages = parsed.data.pages || {};
-      var key = pageKey();
-      var baseItems = Array.isArray(pages[key]) ? pages[key] : [];
-      var merged = applyPendingToItems(baseItems, pending);
+      var mergedByPage = {};
 
-      getItems().forEach(function (item) {
-        if (findItemIndex(merged, item.id) === -1) merged.push(cloneItem(item));
+      Object.keys(groups).forEach(function (targetPage) {
+        var baseItems = Array.isArray(pages[targetPage]) ? pages[targetPage] : [];
+        var merged = applyPendingToItems(baseItems, groups[targetPage]);
+
+        getItemsForPage(targetPage).forEach(function (item) {
+          if (findItemIndex(merged, item.id) === -1) merged.push(cloneItem(item));
+        });
+
+        mergedByPage[targetPage] = merged;
+        pages[targetPage] = merged;
       });
-
-      pages[key] = merged;
 
       return putRemoteFile(parsed.data, parsed.sha).then(function (result) {
         state.sha = result && result.sha ? result.sha : parsed.sha;
         state.pending = {};
         state.firstPendingAt = null;
         state.remote = state.remote || {};
-        state.remote[key] = merged.map(cloneItem);
+
+        Object.keys(groups).forEach(function (targetPage) {
+          state.remote[targetPage] = mergedByPage[targetPage].map(cloneItem);
+          bumpPageStatIn(state, targetPage, 'committed', Object.keys(groups[targetPage]).length);
+        });
+
         state.lastSyncAt = new Date().toISOString();
         state.stats.committed += ids.length;
         state.error = null;
@@ -685,15 +908,24 @@
       var remoteItems = parsed.data.pages && Array.isArray(parsed.data.pages[key]) ? parsed.data.pages[key] : [];
       var state = getSyncState();
       var pending = state.pending || {};
-      var merged = applyPendingToItems(remoteItems, pending);
+      var pagePending = {};
+
+      Object.keys(pending).forEach(function (id) {
+        var op = pending[id] || {};
+        if ((op.page || key) === key) pagePending[id] = op;
+      });
+
+      var merged = applyPendingToItems(remoteItems, pagePending);
 
       getItems().forEach(function (item) {
         if (findItemIndex(merged, item.id) === -1 && !pending[item.id]) {
           pending[item.id] = {
             op: 'create',
+            page: key,
             item: cloneItem(item),
             updatedAt: item.updatedAt || item.createdAt || new Date().toISOString()
           };
+          bumpPageStatIn(state, key, 'added', 1);
           merged.push(cloneItem(item));
         }
       });
@@ -892,6 +1124,11 @@
     document.addEventListener('selectionchange', onSelectionChange);
     document.addEventListener('pointerdown', function (event) {
       if (toolbar && !toolbar.hidden && !toolbar.contains(event.target)) hideToolbar();
+      if (
+        historyPanel && !historyPanel.hidden &&
+        !historyPanel.contains(event.target) &&
+        (!syncButton || !syncButton.contains(event.target))
+      ) hideHistoryPanel();
     });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') flushNow();

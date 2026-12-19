@@ -4,3 +4,90 @@
 .md-typeset .center-table :is(td,th):not([align]) {
   text-align: initial; /* Reset alignment for table cells */
 }
+
+mark.note-highlight {
+  background: rgba(255, 213, 79, 0.55);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+}
+
+mark.note-underline {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline wavy #e67e22;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+[data-md-color-scheme="slate"] mark.note-highlight {
+  background: rgba(255, 213, 79, 0.35);
+}
+
+[data-md-color-scheme="slate"] mark.note-underline {
+  text-decoration-color: #f39c12;
+}
+
+.annotation-toolbar {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.annotation-toolbar[hidden],
+.annotation-toolbar button[hidden] {
+  display: none;
+}
+
+.annotation-toolbar button {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 7px 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.annotation-toolbar button:hover {
+  background: var(--md-default-fg-color--lightest);
+}
+
+.annotation-sync-status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10001;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 7px 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.annotation-sync-status:hover {
+  background: var(--md-default-fg-color--lightest);
+}
+
+.annotation-sync-status.is-error {
+  color: #c62828;
+  border-color: #c62828;
+}

@@ -14,7 +14,7 @@
         <link rel="prev" href="../%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%AD%E5%B9%BB%E8%A7%89%E7%9A%84%E8%A7%A3%E9%87%8A/">
       
       
-        <link rel="next" href="../%E5%BE%AE%E8%B0%83/">
+        <link rel="next" href="%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87%E7%9A%84%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0/">
       
       
         
@@ -3470,30 +3470,41 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        常见预训练目标
+        预训练语料：五大核心语料池
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="预训练语料：五大核心语料池">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        采样配比：区分语料库存与实际训练次数
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        数据与训练要点
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="数据与训练要点">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        数据准备
+        合成数据与模型塌缩
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minhash-lsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        去重：MinHash 与 LSH
       
     </span>
   </a>
@@ -3504,7 +3515,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        训练配置
+        质量过滤：指标是线索，不是质量定义
       
     </span>
   </a>
@@ -3520,18 +3531,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        实践流程
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        常见问题
+        常见（预）训练目标
       
     </span>
   </a>
@@ -3542,6 +3542,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87%E7%9A%84%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练目标的目标函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -4363,30 +4391,41 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        常见预训练目标
+        预训练语料：五大核心语料池
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="预训练语料：五大核心语料池">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        采样配比：区分语料库存与实际训练次数
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        数据与训练要点
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="数据与训练要点">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        数据准备
+        合成数据与模型塌缩
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minhash-lsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        去重：MinHash 与 LSH
       
     </span>
   </a>
@@ -4397,7 +4436,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        训练配置
+        质量过滤：指标是线索，不是质量定义
       
     </span>
   </a>
@@ -4413,18 +4452,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        实践流程
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        常见问题
+        常见（预）训练目标
       
     </span>
   </a>
@@ -4582,42 +4610,130 @@
 </tbody>
 </table>
 <p>微调和对齐的实现见 <a href="../%E5%BE%AE%E8%B0%83/">微调</a> 与 <a href="../RLHF/RLHF%E4%BB%8B%E7%BB%8D/">RLHF介绍</a>。</p>
-<h2 id="_3">常见预训练目标</h2>
+<h2 id="_3">预训练语料：五大核心语料池</h2>
+<p>现代大模型的预训练语料通常由五类核心语料池按比例混编，各自负责塑造不同维度的底层能力。比例没有统一标准，通常随目标能力、合规边界和数据治理能力调整。</p>
+<table>
+<thead>
+<tr>
+<th>语料来源</th>
+<th>典型代表</th>
+<th>核心作用与塑造的能力</th>
+<th>常见脏数据与治理难点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开放网页语料</td>
+<td>Common Crawl、FineWeb</td>
+<td>体量最大，通常占大头；提供现代日常语言、时事常识与长尾知识</td>
+<td>广告导航模板多，SEO 垃圾站泛滥，同一文章存在大量镜像重复</td>
+</tr>
+<tr>
+<td>百科与书籍</td>
+<td>维基百科、电子书、长篇专著</td>
+<td>提供严谨陈述、长距离叙事逻辑与系统化知识结构</td>
+<td>版权与合规边界严格，PDF 扫描件易出现断行与公式乱码</td>
+</tr>
+<tr>
+<td>开源代码仓库</td>
+<td>GitHub、技术文档</td>
+<td>不仅决定写代码能力；高质量代码也能显著提升通用逻辑推理与结构化表达能力</td>
+<td>自动生成的配置文件、大段压缩 JS、许可证合规与敏感密钥泄漏</td>
+</tr>
+<tr>
+<td>学术论文与教科书</td>
+<td>arXiv、专业教材、问答社区</td>
+<td>注入高密度数学推导、专业术语与严密论证链条</td>
+<td>LaTeX 公式、复杂表格极易在文本抽取阶段被破坏</td>
+</tr>
+<tr>
+<td>高质量合成数据</td>
+<td>强模型改写教材、题解与推理轨迹</td>
+<td>补齐稀缺领域，如复杂数理推理、垂直行业规范，提高知识密度</td>
+<td>缺乏外部校验时容易放大偏见与错误，甚至诱发 <strong>模型塌缩</strong></td>
+</tr>
+</tbody>
+</table>
+<p>网页语料负责规模与覆盖面，百科书籍和学术资料负责知识密度与论证结构，代码负责结构化推理，合成数据则主要用于补齐稀缺能力。真正决定效果的往往不是语料总量，而是去重、质量过滤、来源合规和配比策略。</p>
+<h3 id="_4">采样配比：区分语料库存与实际训练次数</h3>
+<p>设第 <span class="arithmatex"><span class="MathJax_Preview">k</span><script type="math/tex">k</script></span> 个源在同一分词器下有 <span class="arithmatex"><span class="MathJax_Preview">N_k &gt; 0</span><script type="math/tex">N_k > 0</script></span> 个可用 Token，可用如下平滑规则定义训练 Token 份额：</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+p_k = \frac{N_k^\alpha}{\sum_j N_j^\alpha}, \quad 0 \le \alpha \le 1.
+</div>
+<script type="math/tex; mode=display">
+p_k = \frac{N_k^\alpha}{\sum_j N_j^\alpha}, \quad 0 \le \alpha \le 1.
+</script>
+</div>
 <ul>
-<li>因果语言建模（CLM）：根据上文预测下一个 Token，代表模型是 GPT 系列；对应 <strong>Decoder-only</strong> 架构。</li>
-<li>掩码语言建模（MLM）：随机遮蔽输入 Token 并预测原词，代表模型是 BERT；对应 <strong>Encoder-only</strong> 架构。</li>
-<li>去噪序列到序列：破坏输入后重建原文，代表模型是 BART / T5；对应 <strong>Encoder-Decoder</strong> 架构。</li>
-<li>对比学习：拉近匹配样本、推远不匹配样本，代表模型是 CLIP，用于图文对齐。</li>
+<li><strong><span class="arithmatex"><span class="MathJax_Preview">N_k</span><script type="math/tex">N_k</script></span></strong>：该数据源的语料库存，即在同一分词器下能拿出的 Token 总数。</li>
+<li><strong><span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span></strong>：调节旋钮。<ul>
+<li><span class="arithmatex"><span class="MathJax_Preview">\alpha = 1</span><script type="math/tex">\alpha = 1</script></span>：直接按库存比例抽。哪个库大，被抽到的 Token 就越多；大库占大头，小库很难被轮到。</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">\alpha = 0</span><script type="math/tex">\alpha = 0</script></span>：不管库大盘小盘，各源机会均等，每个数据源拿到一样的 Token 份额，小数据会被反复多用。</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">0 &lt; \alpha &lt; 1</span><script type="math/tex">0 < \alpha < 1</script></span>：相当于给小库“扶一把”，提高小语料相对占比，但不是完全均等。</li>
 </ul>
-<p>架构差异见 <a href="../Transformer/Transformer%E6%A8%A1%E5%9E%8B/">Transformer模型</a> 与 <a href="../../%E5%A4%9A%E6%A8%A1%E6%80%81/CLIP/">CLIP</a>。</p>
-<h2 id="_4">数据与训练要点</h2>
-<h3 id="_5">数据准备</h3>
+</li>
+<li><strong><span class="arithmatex"><span class="MathJax_Preview">p_k</span><script type="math/tex">p_k</script></span></strong>：该数据源分到的训练 Token 份额。</li>
+</ul>
+<p>若总预算训练吞吐为 <span class="arithmatex"><span class="MathJax_Preview">D</span><script type="math/tex">D</script></span>， 即全部打算训完的总 Token 预算为<span class="arithmatex"><span class="MathJax_Preview">D</span><script type="math/tex">D</script></span>。对于某一个数据源，我们可以计算该数据源大概能被“轮几遍”：</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\text{轮数} = \frac{D p_k}{N_k}.
+</div>
+<script type="math/tex; mode=display">
+\text{轮数} = \frac{D p_k}{N_k}.
+</script>
+</div>
 <ul>
-<li>来源：网页、书籍、代码、论文、多语种语料等。</li>
-<li>处理：清洗、去重、质量过滤、隐私脱敏、分词。</li>
-<li>配比：不同来源和语言按比例混合，避免单一领域主导。</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">D p_k</span><script type="math/tex">D p_k</script></span> 为分给数据源 k 的训练 token 总量，<span class="arithmatex"><span class="MathJax_Preview">D p_k=p_k*D</span><script type="math/tex">D p_k=p_k*D</script></span></li>
+<li>轮数 <span class="arithmatex"><span class="MathJax_Preview">&gt; 1</span><script type="math/tex">> 1</script></span> 表示这个数据集会被重复训练；轮数 <span class="arithmatex"><span class="MathJax_Preview">&lt; 1</span><script type="math/tex">< 1</script></span> 表示这个库里只有一部分数据会被用到。</li>
 </ul>
-<h3 id="_6">训练配置</h3>
-<ul>
-<li>上下文长度决定单次可见 Token 范围，也直接影响显存与计算量。</li>
-<li>优化器与学习率调度可参考 <a href="../%E6%A8%A1%E5%9E%8B%E4%BC%98%E5%8C%96%E4%BB%8B%E7%BB%8D/">模型优化介绍</a>。</li>
-<li>多机多卡训练见 <a href="../%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83/">分布式训练</a>。</li>
-<li>训练完成后可通过 <a href="../%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/">训练与推理</a> 中的流程验证生成效果。</li>
-</ul>
-<h2 id="_7">实践流程</h2>
-<ol>
-<li>明确目标场景，确定模型规模与语料范围。</li>
-<li>构造分词器，完成语料清洗与去重。</li>
-<li>选择架构与预训练目标，启动分布式训练。</li>
-<li>用困惑度、下游零样本或少样本任务评估基座质量。</li>
-<li>将基座模型交给微调与对齐阶段继续训练。</li>
-</ol>
-<h2 id="_8">常见问题</h2>
-<ul>
-<li>数据污染：评测集混入训练集会导致指标 <strong>虚高</strong> ，需要在预训练前做去重与泄漏检查。</li>
-<li>领域偏差：通用语料占比过高会削弱专业领域表现，可通过继续预训练或微调补充。</li>
-<li>规模与成本：模型、数据、上下文长度同步增大时，显存和训练时间增长明显，需提前估算资源。</li>
-</ul>
+<h3 id="_5">合成数据与模型塌缩</h3>
+<p>高质量人类语料终有耗尽的一天，因此现代大模型普遍引入合成数据：用强模型把杂乱网页改写成清晰教材，或生成带步骤的数学题解。它能提高稀缺领域的数据密度，但质量高度依赖生成模型与外部校验。</p>
+<p>如果合成数据失控，会出现类似 <strong>“把一份文件反复拿去复印机复印 20 遍，最后字迹全糊成黑块”</strong> 的退化现象：在没有外部校验的情况下，用模型生成的数据继续训练下一代模型，细节会逐轮丢失、偏差被放大，数据分布越来越狭窄。学界把这种现象称为 <strong>模型塌缩（Model Collapse）</strong> 。</p>
+<h3 id="minhash-lsh">去重：MinHash 与 LSH</h3>
+<p>大规模网页语料常含镜像站、转载和模板化重复，需要在训练前做近似去重。可以使用 MinHash 与 LSH 方法：MinHash 用紧凑签名近似估计文档间的 <strong>Jaccard 相似度</strong> ，LSH 把相似签名哈希到同一个桶，避免对全量文档两两比较。</p>
+<p>工程上通常先用 MinHash/LSH 找出候选重复对，再用精确文本比对或长度阈值确认，最后按来源、时间和质量分数决定保留哪一份。</p>
+<h3 id="_6">质量过滤：指标是线索，不是质量定义</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>可以发现什么</th>
+<th>容易误删什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长度、平均词长</td>
+<td>空页、异常编码串、部分模板文本</td>
+<td>短答案、无空格语言、技术标识符</td>
+</tr>
+<tr>
+<td>符号和重复比例</td>
+<td>广告堆砌、重复导航、异常格式</td>
+<td>代码、公式、列表和表格</td>
+</tr>
+<tr>
+<td>语言分类分数</td>
+<td>目标语种候选</td>
+<td>混语文档、小语种和短文本</td>
+</tr>
+<tr>
+<td>参考模型困惑度</td>
+<td>与参考语料风格差异较大的文本</td>
+<td>新领域术语及参考模型不熟悉的语言</td>
+</tr>
+<tr>
+<td>质量分类器分数</td>
+<td>符合其训练标签的内容</td>
+<td>标注标准之外的知识与表达方式</td>
+</tr>
+</tbody>
+</table>
+<p>先用低成本规则缩小候选范围，再使用较贵的模型，是一种可试验的工程安排。过滤率取决于输入分布，不能预设“先删掉 70% 就是正确流程”。对每个候选阈值，同时抽查保留集和丢弃集，按语言、领域和长度分组统计。</p>
+<h2 id="_7">常见（预）训练目标</h2>
+<p>各目标的损失函数、适用架构与代表模型见 <a href="%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87%E7%9A%84%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0/">训练目标的目标函数</a>。</p>
 
 
 

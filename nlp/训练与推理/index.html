@@ -3320,10 +3320,27 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="训练">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        训练步的四步闭环
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         推理
@@ -3335,7 +3352,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         推理过程
@@ -3493,7 +3510,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83/" class="md-nav__link">
+      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A6%82%E8%BF%B0/" class="md-nav__link">
         
   
   
@@ -3501,6 +3518,34 @@
     
   
     预训练概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A6%82%E8%BF%B0/%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87%E7%9A%84%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练目标的目标函数
   
 
     
@@ -4324,10 +4369,27 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="训练">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        训练步的四步闭环
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         推理
@@ -4339,7 +4401,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         推理过程
@@ -4483,9 +4545,19 @@
 
 
 <h1 id="_1">训练与推理</h1>
+<p>下图把单步训练闭环与模型从数据到部署的六阶段放在一起看：</p>
+<p><img alt="训练一步与模型全生命周期" src="../img/%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/%E8%AE%AD%E7%BB%83%E4%B8%80%E6%AD%A5%E4%B8%8E%E5%85%A8%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.png" width="900" /></p>
 <h2 id="_2">训练</h2>
-<h2 id="_3">推理</h2>
-<h3 id="_4">推理过程</h3>
+<h3 id="_3">训练步的四步闭环</h3>
+<p>每一个训练步（Step）都在严格重复四步闭环：</p>
+<ol>
+<li><strong>前向传播（答题）</strong>：模型根据当前权重，对输入文本算出每个位置的预测概率。</li>
+<li><strong>计算损失（打分）</strong>：用损失函数（交叉熵）衡量模型猜得离正确答案有多远——猜中概率 99% 时损失仅约 0.01；猜中概率只有 0.001% 时损失高达 11.51。</li>
+<li><strong>反向传播（逐层追责）</strong>：损失只是一个总分，不能直接告诉每个旋钮该往左拧还是往右拧。反向传播顺着计算链路倒推，算出每个权重对误差的“责任斜率”，这就是梯度（Gradient）。</li>
+<li><strong>优化器更新（动手拧旋钮）</strong>：优化器拿着梯度和历史记录，按 <strong>学习率（步长）</strong> 统一更新权重，然后清零梯度准备下一批数据。</li>
+</ol>
+<h2 id="_4">推理</h2>
+<h3 id="_5">推理过程</h3>
 <p><img alt="推理流程图" src="../img/%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/%E6%8E%A8%E7%90%86%E6%B5%81%E7%A8%8B.png" width="800" /></p>
 <p>文本可以随生成逐步增量流式输出；遇到结束符 <code>&lt;EOS&gt;</code> 或达到最大长度时停止。</p>
 <ol>

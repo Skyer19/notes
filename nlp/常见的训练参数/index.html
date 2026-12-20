@@ -3308,6 +3308,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="优化器（Optimizer）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三代主流优化器的差别
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning-rate-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习率调度（Learning Rate Schedule）
+      
+    </span>
+  </a>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3531,7 +3559,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83/" class="md-nav__link">
+      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A6%82%E8%BF%B0/" class="md-nav__link">
         
   
   
@@ -3539,6 +3567,34 @@
     
   
     预训练概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A6%82%E8%BF%B0/%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87%E7%9A%84%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练目标的目标函数
   
 
     
@@ -4406,6 +4462,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="优化器（Optimizer）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三代主流优化器的差别
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning-rate-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习率调度（Learning Rate Schedule）
+      
+    </span>
+  </a>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4567,6 +4651,8 @@
 <p>单次前向 + 反向传播实际送入模型的样本数。它直接决定激活值显存占用，受单卡显存限制。当期望的全局批量过大、单卡放不下时，就需要通过梯度累积来拆分。</p>
 <h2 id="gradient-accumulation">梯度累积（Gradient Accumulation）</h2>
 <p>显存不足时的训练技巧：把一个全局批量拆成多个 micro batch，逐个做前向反向、累积梯度，但不立即更新参数；累积到设定步数后才统一执行一次优化器更新并清零梯度。这样在保持等效大批量（梯度更稳定）的同时，避免了一次性装入全部样本。全局批量的完整计算见下方「Global Batch Size 的计算」小节。</p>
+<p><strong>在有效批量相同时，缩小微批并累积梯度可降低激活峰值。单纯梯度累积不会按累积步数减少静态状态；分片、卸载及状态量化可以改变单卡占用。</strong></p>
+<p>例如单卡要在一次更新中处理 64 条序列，可每次前向与反向只处理 4 条，累积 16 次后统一执行优化器更新并清零梯度。各微批的有效目标数不等时，按有效目标数正确归约损失。</p>
 <h2 id="global-batch-size">Global Batch Size 的计算</h2>
 <p>全局批量（global batch）是 <strong>一次优化器更新实际"看到"的样本数</strong> ，由三个维度相乘得到：</p>
 <p><code>global_batch = micro_batch_size × gradient_accumulation_steps × data_parallel_size</code></p>
@@ -4606,10 +4692,42 @@
 <li><strong>Adam</strong>：为每个参数自适应调整学习率，维护梯度的一阶矩（均值）<span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span> 和二阶矩（未中心化方差）<span class="arithmatex"><span class="MathJax_Preview">v</span><script type="math/tex">v</script></span>，对稀疏梯度和不同尺度的参数更稳健。</li>
 <li><strong>AdamW</strong>：在 Adam 基础上把 <strong>权重衰减（weight decay）与梯度更新解耦</strong> ，避免 L2 正则与自适应学习率相互干扰，是大模型训练的主流选择。</li>
 </ul>
-<p><strong>优化器状态与显存</strong>：混合精度训练中，AdamW 通常为每个参数维护三份 FP32 状态——主权重副本、一阶矩 <span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span>、二阶矩 <span class="arithmatex"><span class="MathJax_Preview">v</span><script type="math/tex">v</script></span>，约 <span class="arithmatex"><span class="MathJax_Preview">4+4+4=12</span><script type="math/tex">4+4+4=12</script></span> 字节/参数，再加上梯度。这正是 BF16/FP16 权重本体（2 字节/参数）之外的主要额外显存开销，也解释了 <a href="../%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/">显存预算</a> 中训练远比推理吃显存的原因。</p>
-<blockquote>
-<p>采样参数的完整对比与代码示例见 <a href="../%E8%A7%A3%E7%A0%81%E4%B8%8E%E9%87%87%E6%A0%B7%E7%AD%96%E7%95%A5/">解码与采样策略</a>。</p>
-</blockquote>
+<h3 id="_2">三代主流优化器的差别</h3>
+<table>
+<thead>
+<tr>
+<th>优化器</th>
+<th>下山方式类比</th>
+<th>核心特点与工程地位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGD（随机梯度下降）</td>
+<td>每走一步只看脚下坡度，踩哪算哪</td>
+<td>显存最省，但在狭长峡谷里容易左右剧烈震荡、收敛极慢</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td>维护梯度的一阶矩与梯度平方的移动平均，按维度调节步幅</td>
+<td>第二项是二阶原点矩。与其他优化器的收敛速度、泛化效果应在可比实验中检验。</td>
+</tr>
+<tr>
+<td>AdamW（现代大模型标配）</td>
+<td>在 Adam 基础上把权重衰减（防过拟合）彻底解耦</td>
+<td>大语言模型预训练与全量微调的默认主力；代价是要为每个参数多存两份历史状态</td>
+</tr>
+</tbody>
+</table>
+<p><strong>优化器状态与显存</strong>：混合精度训练中，AdamW 通常为每个参数维护三份 FP32 状态——主权重副本、一阶矩 <span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span>、二阶矩 <span class="arithmatex"><span class="MathJax_Preview">v</span><script type="math/tex">v</script></span>，约 <span class="arithmatex"><span class="MathJax_Preview">4+4+4=12</span><script type="math/tex">4+4+4=12</script></span> 字节/参数，再加上梯度。这正是 BF16/FP16 权重本体（2 字节/参数）之外的主要额外显存开销，也解释了 <a href="../%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/">显存预算</a> 中训练远比推理吃显存的原因。逐项拆分见下表。</p>
+<h2 id="learning-rate-schedule">学习率调度（Learning Rate Schedule）</h2>
+<p>学习率调度决定训练过程中什么时候迈大步、什么时候迈小步，与梯度累积共同决定训练能否走得又快又稳。</p>
+<p><img alt="学习率调度：余弦衰减与 WSD" src="../img/%E5%B8%B8%E8%A7%81%E7%9A%84%E8%AE%AD%E7%BB%83%E5%8F%82%E6%95%B0/%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E5%BA%A6.png" width="900" /></p>
+<ul>
+<li>热身（Warmup）：训练最开始权重几乎是随机的，如果一上来步子迈太大，很容易一步踩飞导致损失爆炸；因此前几百~几千步先从小学习率慢慢升温。</li>
+<li>余弦退火（Cosine Decay）：学习率按设定的周期从峰值平滑下降。延长训练时，需要说明如何续接或调整已有调度。</li>
+<li>WSD（Warmup-Stable-Decay）：热身后在稳定阶段训练，可从不同检查点分出衰减分支。衰减长度是可调参数，可与后期数据配比一起设计并分别评估。</li>
+</ul>
 <h2 id="temperature">Temperature（温度）</h2>
 <p>采样阶段对 Logits 的缩放系数，用于控制输出分布的平滑程度：</p>
 <p><span class="arithmatex"><span class="MathJax_Preview">p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}</span><script type="math/tex">p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}</script></span></p>

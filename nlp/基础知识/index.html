@@ -3283,6 +3283,34 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
+        常见精度与每参数字节数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见精度与每参数字节数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        举例：7B全参数训练
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         显存的四个部分
       
     </span>
@@ -3335,7 +3363,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         实操判断流程
@@ -3351,7 +3379,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         一些常见指标
@@ -3384,7 +3412,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         一些常见的训练参数
@@ -3610,7 +3638,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83/" class="md-nav__link">
+      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A6%82%E8%BF%B0/" class="md-nav__link">
         
   
   
@@ -3618,6 +3646,34 @@
     
   
     预训练概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A6%82%E8%BF%B0/%E8%AE%AD%E7%BB%83%E7%9B%AE%E6%A0%87%E7%9A%84%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练目标的目标函数
   
 
     
@@ -4490,6 +4546,34 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
+        常见精度与每参数字节数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见精度与每参数字节数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        举例：7B全参数训练
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         显存的四个部分
       
     </span>
@@ -4542,7 +4626,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         实操判断流程
@@ -4558,7 +4642,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         一些常见指标
@@ -4591,7 +4675,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         一些常见的训练参数
@@ -4817,9 +4901,150 @@
 </table>
 <h2 id="_3">模型显存估算：能否塞满一张卡</h2>
 <p>判断一个模型能否放进显卡，本质是估算各项显存占用之和，看它是否逼近显卡的可用显存（标称容量通常打 9 折，给系统和碎片留余量）。这里只讨论 <strong>推理</strong> ；全量微调还要额外算梯度与优化器状态（约 16 字节/参数），见 <a href="../%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86/">训练与推理 · 显存预算</a>。</p>
-<h3 id="_4">显存的四个部分</h3>
+<h3 id="_4">常见精度与每参数字节数</h3>
+<table>
+<thead>
+<tr>
+<th>精度</th>
+<th>每参数字节数</th>
+<th>1B 参数权重约</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32（单精度浮点）</td>
+<td>4 字节</td>
+<td>4 GB</td>
+<td>训练主权重与优化器状态常用；推理时较少直接驻留</td>
+</tr>
+<tr>
+<td>FP16（半精度浮点）</td>
+<td>2 字节</td>
+<td>2 GB</td>
+<td>推理与混合精度训练常见；动态范围较小</td>
+</tr>
+<tr>
+<td>BF16（Brain Float 16）</td>
+<td>2 字节</td>
+<td>2 GB</td>
+<td>动态范围接近 FP32，训练与推理都常用</td>
+</tr>
+<tr>
+<td>FP8（E4M3 / E5M2）</td>
+<td>1 字节</td>
+<td>1 GB</td>
+<td>低精度推理与部分训练场景，需硬件支持</td>
+</tr>
+<tr>
+<td>INT8（8 位整数）</td>
+<td>1 字节</td>
+<td>1 GB</td>
+<td>量化常见目标，通常配合 scale 还原</td>
+</tr>
+<tr>
+<td>INT4（4 位整数）</td>
+<td>0.5 字节</td>
+<td>0.5 GB</td>
+<td>压缩比更高，精度损失风险也更大</td>
+</tr>
+</tbody>
+</table>
+<p>这里的字节数指权重本体；KV Cache 的每元素字节数按表中精度另取，训练态还要额外算梯度与优化器状态。</p>
+<h4 id="7b">举例：7B全参数训练</h4>
+<table>
+<thead>
+<tr>
+<th>静态显存账本项</th>
+<th>精度与单参数占用</th>
+<th>7B 模型占用</th>
+<th>本例中的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 模型权重（前向用）</td>
+<td>BF16 · 2 字节</td>
+<td>~14 GB</td>
+<td>计算快、省带宽（BF16 动态范围大，比 FP16 更不易数值溢出）</td>
+</tr>
+<tr>
+<td>2. 参数梯度（全参数训练，<strong>每一个参数，都会对应一个梯度</strong>）</td>
+<td>BF16 · 2 字节</td>
+<td>~14 GB</td>
+<td>反向传播算出的每个旋钮调整方向</td>
+</tr>
+<tr>
+<td>3. 高精度主权重副本</td>
+<td>FP32 · 4 字节</td>
+<td>~28 GB</td>
+<td>学习率很小时，BF16 精度太粗会直接把微小更新“四舍五入舍掉”</td>
+</tr>
+<tr>
+<td>4. AdamW 优化器状态</td>
+<td>FP32 一阶矩与二阶原点矩，共 8 字节</td>
+<td>~56 GB</td>
+<td>记录梯度与梯度平方的指数移动平均，占本例静态状态的一半</td>
+</tr>
+<tr>
+<td>静态状态合计</td>
+<td>16 字节 / 参数</td>
+<td>~112 GB</td>
+<td>这还不算前向激活值——序列越长、批量越大，激活值甚至可能反超静态显存</td>
+</tr>
+</tbody>
+</table>
+<p>如果使用 ZeRO 分片技术，把上面的 16 B / 参数账本按阶段拆开，设 <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span> 为 GPU 数：</p>
 <ul>
-<li><strong>权重</strong>：参数量 × 每参数字节数。BF16/FP16 = 2 字节，FP8 = 1 字节，INT4 = 0.5 字节。</li>
+<li>计算权重（BF16）：2 B</li>
+<li>梯度（BF16）：2 B</li>
+<li>优化器组合计：FP32 master (4) + m (4) + v (4) = <strong>12 B / 参数</strong></li>
+<li>合计：2 + 2 + 12 = 16 B / 参数；p = 卡数（例子 p=4）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>表里面公式</th>
+<th>表的分片规则</th>
+<th>拆开解释</th>
+<th>7B，p=4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不分片</td>
+<td>16</td>
+<td>全部复制</td>
+<td>权重 2 + 梯度 2 + 优化器组 12</td>
+<td>112 GB</td>
+</tr>
+<tr>
+<td>ZeRO-1</td>
+<td>4+12/p</td>
+<td>分片：master + Adam m、v（也就是整个 12 B 优化器组）；权重、梯度完整保留在每一张卡</td>
+<td>权重 2 + 梯度 2 + 优化器组 12/p</td>
+<td>4+12/4=7 B / 参数 → 49 GB</td>
+</tr>
+<tr>
+<td>ZeRO-2</td>
+<td>2+14/p</td>
+<td>在 Stage 1 基础上，梯度也一起分片；权重仍然每卡完整</td>
+<td>权重 2 +（梯度 2 + 优化器组 12）/p</td>
+<td>2+14/4=5.5 → 38.5 GB</td>
+</tr>
+<tr>
+<td>ZeRO-3</td>
+<td>16/p</td>
+<td>权重、梯度、优化器组全部分片</td>
+<td>全部 16 B 平分给 p 卡</td>
+<td>16/4=4 → 28 GB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">显存的四个部分</h3>
+<ul>
+<li><strong>权重</strong>：参数量 × 每参数字节数，常见精度对照见上方「常见精度与每参数字节数」。</li>
 <li><strong>KV Cache</strong>：随并发数和上下文长度线性增长，估算式：</li>
 </ul>
 <p><code>KV bytes/token = 2(K,V) × 注意力层数 × KV头数 × head_dim × 每元素字节数</code></p>
@@ -4955,7 +5180,7 @@
 </tbody>
 </table>
 <p>MoE + 混合注意力在这里体现双重节省：路由让每 token 只算 3B 参数（解码快），线性注意力让 KV 只占 &frac14; 层（长上下文省显存）。但 <strong>权重仍按 35B 全量驻留</strong>——这正是 A800 吃紧的原因。上 FP8（约 35 GB）后两卡都很宽松。</p>
-<h3 id="_5">实操判断流程</h3>
+<h3 id="_6">实操判断流程</h3>
 <ol>
 <li>可用显存 = 标称容量 × 0.9；</li>
 <li>算固定占用（权重，MoE 按总参数）；</li>
@@ -4963,7 +5188,7 @@
 <li>用小 batch 实测 <code>nvidia-smi</code>，再逐步加大逼近上限、留 5–10% 余量。</li>
 </ol>
 <p>装不下时的手段：降精度（BF16→FP8→INT4）、张量并行切到多卡、或限制并发/上下文。</p>
-<h2 id="_6">一些常见指标</h2>
+<h2 id="_7">一些常见指标</h2>
 <p><img alt="这是图片" src="../img/EvaluatingLLM/image.png" width="500" /></p>
 <p>Take Class 1 as the example:</p>
 <p><span class="arithmatex"><span class="MathJax_Preview">Accuracy =\frac{TP+TN}{TP+TN+FP+FN}</span><script type="math/tex">Accuracy =\frac{TP+TN}{TP+TN+FP+FN}</script></span></p>
@@ -4980,7 +5205,7 @@ Micro-averaged F1 = <span class="arithmatex"><span class="MathJax_Preview">\frac
 <li>Extrinsic evaluation: 直接反映模型在实际应用中的表现.</li>
 <li>Intrinsic evaluation: PPL</li>
 </ul>
-<h2 id="_7">一些常见的训练参数</h2>
+<h2 id="_8">一些常见的训练参数</h2>
 <p>Loss、批量大小、梯度累积、优化器及采样参数，已整理到 <a href="../%E5%B8%B8%E8%A7%81%E7%9A%84%E8%AE%AD%E7%BB%83%E5%8F%82%E6%95%B0/">常见的训练参数</a>。</p>
 
 

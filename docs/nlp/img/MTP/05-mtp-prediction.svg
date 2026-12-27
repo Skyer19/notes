@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-label="MTP 特征融合与预测">
+<title>MTP 特征融合与预测</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#526477"/></marker><marker id="grad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#bd7017"/></marker></defs>
+<rect width="720" height="450" rx="14" fill="#fff"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" fill="#1e293b">
+<rect x="20" y="12" width="320" height="66" rx="10" fill="#edf4ff" stroke="#2b68b8" stroke-width="1.5"/><text x="180.0" y="39.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">主模型 Hidden State</text><text x="180.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">上下文信息</text>
+<rect x="380" y="12" width="320" height="66" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="540.0" y="51.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">下一个 Token</text>
+<path d="M540 78 V98" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="380" y="99" width="320" height="60" rx="10" fill="#e8f6ed" stroke="#23864d" stroke-width="1.5"/><text x="540.0" y="135.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">共享 Embedding</text>
+<path d="M180 78 V177 H360" fill="none" stroke="#526477" stroke-width="2"/>
+<path d="M540 159 V177 H360" fill="none" stroke="#526477" stroke-width="2"/>
+<path d="M360 177 V197" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="140" y="198" width="440" height="58" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="360.0" y="233.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">归一化 + Concat + Linear</text>
+<path d="M360 256 V279" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="140" y="280" width="440" height="58" rx="10" fill="#fff3e0" stroke="#bb7215" stroke-width="1.5"/><text x="360.0" y="315.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">MTP Transformer</text>
+<path d="M360 338 V361" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="140" y="362" width="440" height="58" rx="10" fill="#edf4ff" stroke="#2b68b8" stroke-width="1.5"/><text x="360.0" y="397.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">共享 LM Head → 预测再下一个 Token</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="455" viewBox="0 0 720 455" role="img" aria-label="Embedding 训练过程">
+<title>Embedding 训练过程</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#526477"/></marker><marker id="grad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#bd7017"/></marker></defs>
+<rect width="720" height="455" rx="14" fill="#fff"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" fill="#1e293b">
+<rect x="120" y="14" width="370" height="54" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="305.0" y="47.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">输入 Token ID</text>
+<path d="M305 68 V93" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="120" y="94" width="370" height="54" rx="10" fill="#e8f6ed" stroke="#23864d" stroke-width="1.5"/><text x="305.0" y="127.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">Embedding</text>
+<path d="M305 148 V173" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="120" y="174" width="370" height="54" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="305.0" y="207.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">Transformer Layers</text>
+<path d="M305 228 V253" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="120" y="254" width="370" height="54" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="305.0" y="287.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">LM Head</text>
+<path d="M305 308 V333" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="120" y="334" width="370" height="54" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="305.0" y="367.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">Loss</text>
+<path d="M490 361 H577 V121 H490" fill="none" stroke="#bd7017" stroke-width="2" marker-end="url(#grad)" stroke-dasharray="7 5"/>
+<text x="596" y="237" text-anchor="start" font-size="16" font-weight="400" fill="#ad6313">反向传播</text>
+<text x="596" y="262" text-anchor="start" font-size="16" font-weight="400" fill="#ad6313">梯度</text>
+<text x="305" y="430" text-anchor="middle" font-size="15" font-weight="400" fill="#526477">冻结 Embedding 时，不更新相应权重。</text>
+</g>
+</svg>

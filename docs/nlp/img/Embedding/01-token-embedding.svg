@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" role="img" aria-label="Token ID 到 Embedding 向量">
+<title>Token ID 到 Embedding 向量</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#526477"/></marker><marker id="grad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#bd7017"/></marker></defs>
+<rect width="720" height="380" rx="14" fill="#fff"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" fill="#1e293b">
+<text x="74" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#1e293b">Token</text>
+<text x="187" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#1e293b">Token ID</text>
+<text x="477" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#1e293b">Embedding 向量</text>
+<text x="74" y="89" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">猫</text>
+<text x="187" y="89" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">1024</text>
+<path d="M230 82 H280" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="297" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.25"/>
+<rect x="327" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.68"/>
+<rect x="357" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.89"/>
+<rect x="387" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.79"/>
+<rect x="417" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.43"/>
+<rect x="447" y="62" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.53"/>
+<rect x="477" y="62" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.85"/>
+<rect x="507" y="62" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.87"/>
+<rect x="537" y="62" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.59"/>
+<rect x="567" y="62" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.36"/>
+<rect x="597" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.75"/>
+<rect x="627" y="62" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.90"/>
+<text x="679" y="90" text-anchor="middle" font-size="20" font-weight="400" fill="#1e293b">…</text>
+<text x="74" y="142" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">狗</text>
+<text x="187" y="142" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">1025</text>
+<path d="M230 135 H280" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="297" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.25"/>
+<rect x="327" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.68"/>
+<rect x="357" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.89"/>
+<rect x="387" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.79"/>
+<rect x="417" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.43"/>
+<rect x="447" y="115" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.53"/>
+<rect x="477" y="115" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.85"/>
+<rect x="507" y="115" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.87"/>
+<rect x="537" y="115" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.59"/>
+<rect x="567" y="115" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.36"/>
+<rect x="597" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.75"/>
+<rect x="627" y="115" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.90"/>
+<text x="679" y="143" text-anchor="middle" font-size="20" font-weight="400" fill="#1e293b">…</text>
+<text x="74" y="195" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">汽车</text>
+<text x="187" y="195" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">1026</text>
+<path d="M230 188 H280" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="297" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.89"/>
+<rect x="327" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.67"/>
+<rect x="357" y="168" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.26"/>
+<rect x="387" y="168" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.68"/>
+<rect x="417" y="168" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.89"/>
+<rect x="447" y="168" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.79"/>
+<rect x="477" y="168" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.42"/>
+<rect x="507" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.53"/>
+<rect x="537" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.85"/>
+<rect x="567" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.87"/>
+<rect x="597" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.58"/>
+<rect x="627" y="168" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.36"/>
+<text x="679" y="196" text-anchor="middle" font-size="20" font-weight="400" fill="#1e293b">…</text>
+<text x="74" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">飞机</text>
+<text x="187" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">1027</text>
+<path d="M230 241 H280" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="297" y="221" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.60"/>
+<rect x="327" y="221" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.35"/>
+<rect x="357" y="221" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.75"/>
+<rect x="387" y="221" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.90"/>
+<rect x="417" y="221" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.73"/>
+<rect x="447" y="221" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.33"/>
+<rect x="477" y="221" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.61"/>
+<rect x="507" y="221" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.88"/>
+<rect x="537" y="221" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.83"/>
+<rect x="567" y="221" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.50"/>
+<rect x="597" y="221" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.45"/>
+<rect x="627" y="221" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.81"/>
+<text x="679" y="249" text-anchor="middle" font-size="20" font-weight="400" fill="#1e293b">…</text>
+<text x="74" y="301" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">苹果</text>
+<text x="187" y="301" text-anchor="middle" font-size="18" font-weight="400" fill="#1e293b">1028</text>
+<path d="M230 294 H280" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="297" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.44"/>
+<rect x="327" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.80"/>
+<rect x="357" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.89"/>
+<rect x="387" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.67"/>
+<rect x="417" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.26"/>
+<rect x="447" y="274" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.69"/>
+<rect x="477" y="274" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.90"/>
+<rect x="507" y="274" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.79"/>
+<rect x="537" y="274" width="25" height="39" rx="4" fill="#3b82f6" opacity="0.41"/>
+<rect x="567" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.54"/>
+<rect x="597" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.85"/>
+<rect x="627" y="274" width="25" height="39" rx="4" fill="#f59e0b" opacity="0.87"/>
+<text x="679" y="302" text-anchor="middle" font-size="20" font-weight="400" fill="#1e293b">…</text>
+<path d="M297 336 V346 H652 V336" fill="none" stroke="#526477" stroke-width="2"/>
+<text x="475" y="370" text-anchor="middle" font-size="16" font-weight="400" fill="#1e293b">4096 个浮点数（示例）</text>
+</g>
+</svg>

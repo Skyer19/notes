@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-label="共享 Embedding">
+<title>共享 Embedding</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#526477"/></marker><marker id="grad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#bd7017"/></marker></defs>
+<rect width="720" height="330" rx="14" fill="#fff"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" fill="#1e293b">
+<rect x="40" y="12" width="280" height="54" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="180.0" y="45.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">主模型 Token ID</text>
+<rect x="400" y="12" width="280" height="54" rx="10" fill="#f1f4f7" stroke="#718096" stroke-width="1.5"/><text x="540.0" y="45.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">MTP Token ID</text>
+<path d="M180 66 V83 H360" fill="none" stroke="#526477" stroke-width="2"/>
+<path d="M540 66 V83 H360" fill="none" stroke="#526477" stroke-width="2"/>
+<path d="M360 83 V105" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="190" y="106" width="340" height="65" rx="10" fill="#e8f6ed" stroke="#23864d" stroke-width="1.5"/><text x="360.0" y="132.5" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">共享 Embedding</text><text x="360.0" y="156.5" text-anchor="middle" font-size="14" font-weight="400" fill="#1e293b">同一套权重</text>
+<path d="M360 171 V193 H180 V216" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 193 H540 V216" fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="217" width="280" height="54" rx="10" fill="#edf4ff" stroke="#2b68b8" stroke-width="1.5"/><text x="180.0" y="250.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">主模型</text>
+<rect x="400" y="217" width="280" height="54" rx="10" fill="#fff3e0" stroke="#bb7215" stroke-width="1.5"/><text x="540.0" y="250.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">MTP 模块</text>
+<text x="360" y="305" text-anchor="middle" font-size="16" font-weight="400" fill="#526477">共享的是矩阵权重，而不是固定的 Token 输入。</text>
+</g>
+</svg>

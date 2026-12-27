@@ -241,6 +241,10 @@ nav:
           - '预训练':
             - '预训练概述': './nlp/预训练概述.md'
             - '训练目标的目标函数': './nlp/预训练概述/训练目标的目标函数.md'
+            - '持续预训练与灾难性遗忘': './nlp/预训练概述/持续预训练与灾难性遗忘.md'
+          - '相关算法':
+            - 'Multi-token Prediction': './nlp/相关算法/Multi-token Prediction.md'
+            - 'DSpark': './nlp/相关算法/DSpark.md'
           - '微调':
             - '微调概述': './nlp/微调.md'
             - 'FFT(全微调)': './nlp/SFT/FFT.md'
